@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it."
+title: "Gaia DR4 Wobble Sieve"
+authors:
+  - family-names: Sarin
+    given-names: Taj
+    affiliation: Tempus Innovation Corp.
+license: MIT
+repository-code: "https://github.com/AstroTaj91/gaia-wobble-sieve"
+version: 0.1.0
+date-released: 2026-12-01

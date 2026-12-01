@@ -1,0 +1,29 @@
+name: fetch
+on:
+  push:
+    branches: [main]
+    paths: ["tools/**", ".github/workflows/**", "requests/**"]
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */2 2-6 12 *"   # every 2 hours, 2-6 December: catch the DR4 release
+permissions:
+  contents: write
+concurrency: { group: fetch, cancel-in-progress: false }
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install astroquery pyarrow pandas numpy astropy scipy gaiasupdate
+      - run: python tools/fetch.py
+      - run: python tools/run_sieve.py || true
+      - name: commit
+        run: |
+          git config user.name "wobble-sieve-bot"; git config user.email "actions@users.noreply.github.com"
+          git add -A data results
+          git commit -m "fetch: $(date -u +%F' '%H:%M)" || exit 0
+          git pull --rebase -X ours origin main || true
+          git push origin HEAD:main
