@@ -51,56 +51,49 @@ if not os.path.exists(pre):
     except Exception as e:
         note("pre-release FAILED", repr(e)); traceback.print_exc()
 
-# 2. targets -----------------------------------------------------------------------------------
-tg = f"{D}/targets_wd50.csv"
+# 2. targets: built straight from the Gaia DR3 archive (VizieR timed out from GitHub's runners) -----
+# White dwarfs within 50 pc: parallax > 20 mas measured to 10%, and absolute G magnitude below the line
+# M_G = 10 + 2.6 (BP-RP), which separates the white-dwarf sequence from main-sequence stars.
+# Wide-binary twins: any star within 60 arcsec whose parallax and proper motion match the white dwarf's.
+tg = f"{D}/targets_wd50.csv"; tw = f"{D}/twins_wd50.csv"; q3 = f"{D}/targets_dr3_quality.csv"
+COLS = """source_id, ra, dec, parallax, parallax_error, pmra, pmdec, phot_g_mean_mag, bp_rp, ruwe,
+    astrometric_excess_noise, astrometric_excess_noise_sig, ipd_frac_multi_peak, ipd_gof_harmonic_amplitude,
+    visibility_periods_used, astrometric_n_good_obs_al, non_single_star"""
 if not os.path.exists(tg):
     try:
-        wd = vizier_tap("J/MNRAS/508/3877/maincat", ['"Plx" > 20', 'Plx > 20', 'parallax > 20'])
-        note("WD catalogue columns:", list(wd.columns)[:60])
-        pcol = [c for c in wd.columns if c.lower() in ("pwd", "p_wd")]
-        if pcol: wd = wd[wd[pcol[0]] > 0.75]
-        wd.to_csv(tg, index=False); note("WD targets within 50 pc:", len(wd))
+        from astroquery.gaia import Gaia
+        Gaia.ROW_LIMIT = -1
+        j = Gaia.launch_job_async(f"""select {COLS} from gaiadr3.gaia_source
+            where parallax > 20 and parallax_over_error > 10 and bp_rp is not null
+            and phot_g_mean_mag + 5*log10(parallax/100) > 10 + 2.6*bp_rp""")
+        wd = j.get_results().to_pandas(); wd.to_csv(tg, index=False); wd.to_csv(q3, index=False)
+        note("WD targets within 50 pc (DR3 colour-magnitude cut):", len(wd))
     except Exception as e:
-        note("targets FAILED", repr(e)); traceback.print_exc()
+        note("targets FAILED", repr(e)[:300]); traceback.print_exc()
 
-tw = f"{D}/twins_wd50.csv"
 if os.path.exists(tg) and not os.path.exists(tw):
-    try:
-        wd = pd.read_csv(tg)
-        idc = [c for c in wd.columns if "source" in c.lower() or c.lower().startswith("gaiaedr3") or c == "EDR3"][0]
-        ids = set(wd[idc].astype("int64"))
-        wb = vizier_tap("J/MNRAS/506/2269/table", ['"Plx1" > 20 OR "Plx2" > 20', 'parallax1 > 20 OR parallax2 > 20', '"plx1" > 20 OR "plx2" > 20'])
-        note("wide binary columns:", list(wb.columns)[:60])
-        a = [c for c in wb.columns if c.lower() in ("source_id1", "edr31", "gaiaedr31")][0]
-        b = [c for c in wb.columns if c.lower() in ("source_id2", "edr32", "gaiaedr32")][0]
-        m = wb[wb[a].astype("int64").isin(ids) | wb[b].astype("int64").isin(ids)]
-        m.to_csv(tw, index=False); note("WDs with a wide-binary twin:", len(m))
-    except Exception as e:
-        note("twins FAILED", repr(e)); traceback.print_exc()
-
-q3 = f"{D}/targets_dr3_quality.csv"
-if os.path.exists(tg) and not os.path.exists(q3):
     try:
         from astroquery.gaia import Gaia
         from astropy.table import Table
+        Gaia.ROW_LIMIT = -1
         wd = pd.read_csv(tg)
-        idc = [c for c in wd.columns if "source" in c.lower() or c.lower().startswith("gaiaedr3") or c == "EDR3"][0]
-        ids = list(wd[idc].astype("int64"))
-        if os.path.exists(tw):
-            t = pd.read_csv(tw)
-            for c in t.columns:
-                if c.lower() in ("source_id1", "source_id2", "edr31", "edr32", "gaiaedr31", "gaiaedr32"):
-                    ids += list(t[c].astype("int64"))
-        up = Table({"source_id": np.unique(ids)})
-        j = Gaia.launch_job_async("""select g.source_id, g.ra, g.dec, g.parallax, g.parallax_error, g.pmra, g.pmdec,
-            g.phot_g_mean_mag, g.bp_rp, g.ruwe, g.astrometric_excess_noise, g.astrometric_excess_noise_sig,
-            g.ipd_frac_multi_peak, g.ipd_gof_harmonic_amplitude, g.visibility_periods_used, g.astrometric_n_good_obs_al,
-            g.non_single_star
-            from gaiadr3.gaia_source g join tap_upload.t u on g.source_id = u.source_id""",
-            upload_resource=up, upload_table_name="t")
-        r = j.get_results().to_pandas(); r.to_csv(q3, index=False); note("DR3 quality rows:", len(r))
+        up = Table.from_pandas(wd[["source_id", "ra", "dec", "parallax", "parallax_error", "pmra", "pmdec"]])
+        j = Gaia.launch_job_async(f"""select u.source_id as source_id1, g.source_id as source_id2,
+            DISTANCE(POINT(u.ra, u.dec), POINT(g.ra, g.dec))*3600 as sep_arcsec,
+            g.parallax as parallax2, g.phot_g_mean_mag as g2, g.bp_rp as bp_rp2, g.ruwe as ruwe2
+            from tap_upload.wd as u join gaiadr3.gaia_source as g
+            on 1 = CONTAINS(POINT(g.ra, g.dec), CIRCLE(u.ra, u.dec, 60.0/3600))
+            where g.source_id != u.source_id
+            and ABS(g.parallax - u.parallax) < 3*SQRT(g.parallax_error*g.parallax_error + u.parallax_error*u.parallax_error) + 0.5
+            and SQRT(POWER(g.pmra - u.pmra, 2) + POWER(g.pmdec - u.pmdec, 2)) < 0.1*SQRT(u.pmra*u.pmra + u.pmdec*u.pmdec) + 3""",
+            upload_resource=up, upload_table_name="wd")
+        t = j.get_results().to_pandas(); t.to_csv(tw, index=False)
+        note("WDs with a co-moving partner within 60 arcsec:", t.source_id1.nunique(), "pairs:", len(t))
+        # partners join the epoch-astrometry download list
+        extra = t[["source_id2"]].rename(columns={"source_id2": "source_id"})
+        pd.concat([pd.read_csv(q3), extra], ignore_index=True).drop_duplicates("source_id").to_csv(q3, index=False)
     except Exception as e:
-        note("DR3 quality FAILED", repr(e)); traceback.print_exc()
+        note("twins FAILED", repr(e)[:300]); traceback.print_exc()
 
 # 3. DR4 epoch astrometry (only works from release day) -------------------------------------
 REL = os.environ.get("DR4_RELEASE", "Gaia DR4")
