@@ -80,7 +80,11 @@ def dr3_query(where, cols):
 
 if not os.path.exists(tg):
     try:
+        # photometric quality cuts only (no RUWE or excess-noise cut, which would throw out real binaries)
         wd = dr3_query("parallax > 20 and parallax_over_error > 10 and bp_rp is not null "
+                       "and phot_bp_mean_flux_over_error > 10 and phot_rp_mean_flux_over_error > 10 "
+                       "and phot_bp_rp_excess_factor < 1.3 + 0.06*bp_rp*bp_rp "
+                       "and visibility_periods_used > 8 "
                        "and phot_g_mean_mag + 5*log10(parallax/100) > 10 + 2.6*bp_rp", COLS)
         wd.to_csv(tg, index=False); wd.to_csv(q3, index=False)
         note("WD targets within 50 pc (DR3 colour-magnitude cut):", len(wd))
