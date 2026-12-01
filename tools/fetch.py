@@ -15,6 +15,25 @@ log = []
 def note(*a):
     s = " ".join(str(x) for x in a); print(s, flush=True); log.append(s)
 
+
+def vizier_tap(table, wheres):
+    """Query VizieR through its TAP service, trying each WHERE clause until one works."""
+    from astroquery.utils.tap.core import TapPlus
+    tap = TapPlus(url="https://tapvizier.cds.unistra.fr/TAPVizieR/tap")
+    last = None
+    for w in wheres:
+        try:
+            j = tap.launch_job_async(f'SELECT * FROM "{table}" WHERE {w}')
+            return j.get_results().to_pandas()
+        except Exception as e:
+            last = e; note("VizieR TAP try failed:", table, w, repr(e)[:200])
+    try:
+        cols = tap.launch_job(f'SELECT TOP 1 * FROM "{table}"').get_results().colnames
+        note("columns of", table, ":", cols)
+    except Exception as e:
+        note("could not list columns", repr(e)[:200])
+    raise last
+
 # 1. pre-release sample ------------------------------------------------------------------------
 pre = f"{D}/prerelease_epoch_astrometry.parquet"
 if not os.path.exists(pre):
@@ -36,9 +55,7 @@ if not os.path.exists(pre):
 tg = f"{D}/targets_wd50.csv"
 if not os.path.exists(tg):
     try:
-        from astroquery.vizier import Vizier
-        v = Vizier(columns=["**"], row_limit=-1)
-        wd = v.query_constraints(catalog="J/MNRAS/508/3877/maincat", Plx=">20")[0].to_pandas()
+        wd = vizier_tap("J/MNRAS/508/3877/maincat", ['"Plx" > 20', 'Plx > 20', 'parallax > 20'])
         note("WD catalogue columns:", list(wd.columns)[:60])
         pcol = [c for c in wd.columns if c.lower() in ("pwd", "p_wd")]
         if pcol: wd = wd[wd[pcol[0]] > 0.75]
@@ -49,12 +66,10 @@ if not os.path.exists(tg):
 tw = f"{D}/twins_wd50.csv"
 if os.path.exists(tg) and not os.path.exists(tw):
     try:
-        from astroquery.vizier import Vizier
         wd = pd.read_csv(tg)
         idc = [c for c in wd.columns if "source" in c.lower() or c.lower().startswith("gaiaedr3") or c == "EDR3"][0]
         ids = set(wd[idc].astype("int64"))
-        v = Vizier(columns=["**"], row_limit=-1)
-        wb = v.query_constraints(catalog="J/MNRAS/506/2269/table", Plx1=">20")[0].to_pandas()
+        wb = vizier_tap("J/MNRAS/506/2269/table", ['"Plx1" > 20 OR "Plx2" > 20', 'parallax1 > 20 OR parallax2 > 20', '"plx1" > 20 OR "plx2" > 20'])
         note("wide binary columns:", list(wb.columns)[:60])
         a = [c for c in wb.columns if c.lower() in ("source_id1", "edr31", "gaiaedr31")][0]
         b = [c for c in wb.columns if c.lower() in ("source_id2", "edr32", "gaiaedr32")][0]
