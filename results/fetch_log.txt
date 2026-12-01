@@ -9,3 +9,12 @@ targets FAILED TimeoutError(110, 'Connection timed out')
 
 2026-12-01 12:19 UTC targets FAILED HTTPError('OK')
 
+2026-12-01 12:27 UTC DR3 query failed via https://gea.esac.esa.int/tap-server/tap ValueError('1:0: syntax error')
+DR3 query OK via https://gaia.aip.de/tap 7955 rows
+WD targets within 50 pc (DR3 colour-magnitude cut): 7955
+DR3 query failed via https://gea.esac.esa.int/tap-server/tap ValueError('1:0: syntax error')
+DR3 query OK via https://gaia.aip.de/tap 140336 rows
+WDs with a co-moving partner within 60 arcsec: 373 pairs: 379
+DR4 epoch astrometry: have 0 to do 8300
+DR4 not available yet or failed: BadZipFile('File is not a zip file')
+
