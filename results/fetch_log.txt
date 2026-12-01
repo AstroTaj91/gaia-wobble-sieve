@@ -7,3 +7,5 @@ VizieR TAP try failed: J/MNRAS/508/3877/maincat parallax > 20 TimeoutError(110, 
 could not list columns TimeoutError(110, 'Connection timed out')
 targets FAILED TimeoutError(110, 'Connection timed out')
 
+2026-12-01 12:19 UTC targets FAILED HTTPError('OK')
+
