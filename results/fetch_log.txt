@@ -1,3 +1,9 @@
 2026-12-01 12:06 UTC pre-release: GAIA_DR4_PRERELEASE_EPOCH_ASTROMETRY_RAW.xml (1008, 37) ['solution_id', 'source_id', 'transit_id', 'ra0', 'dec0', 'agis_source_excess_noise', 'obs_time_tcb', 'obs_time_bary_corr', 'scan_pos_angle', 'zeta', 'parallax_factor_al', 'parallax_factor_ac', 'colour_factor_al', 'colour_factor_ac', 'nu_eff_used_in_astrometry', 'nu_eff_error', 'centroid_pos_al', 'centroid_pos_ac', 'calculated_pos_ac', 'centroid_pos_error_al', 'centroid_pos_error_ac', 'used_by_agis_al', 'used_by_agis_ac', 'transit_acq_flags', 'transit_proc_flags', 'ccd_proc_flags', 'multipeak', 'blended', 'ipd_error_al', 'ipd_error_ac', 'g_mag', 'g_class', 'gates', 'source_dist_to_last_ci', 'ac_rate', 'sub_pixel_coord', 'mu']
 targets FAILED HTTPError('404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable')
 
+2026-12-01 12:17 UTC VizieR TAP try failed: J/MNRAS/508/3877/maincat "Plx" > 20 TimeoutError(110, 'Connection timed out')
+VizieR TAP try failed: J/MNRAS/508/3877/maincat Plx > 20 TimeoutError(110, 'Connection timed out')
+VizieR TAP try failed: J/MNRAS/508/3877/maincat parallax > 20 TimeoutError(110, 'Connection timed out')
+could not list columns TimeoutError(110, 'Connection timed out')
+targets FAILED TimeoutError(110, 'Connection timed out')
+
