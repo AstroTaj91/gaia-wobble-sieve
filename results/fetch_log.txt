@@ -18,3 +18,12 @@ WDs with a co-moving partner within 60 arcsec: 373 pairs: 379
 DR4 epoch astrometry: have 0 to do 8300
 DR4 not available yet or failed: BadZipFile('File is not a zip file')
 
+2026-12-01 12:35 UTC DR3 query failed via https://gea.esac.esa.int/tap-server/tap ValueError('1:0: syntax error')
+DR3 query OK via https://gaia.aip.de/tap 2178 rows
+WD targets within 50 pc (DR3 colour-magnitude cut): 2178
+DR3 query failed via https://gea.esac.esa.int/tap-server/tap ValueError('1:0: syntax error')
+DR3 query OK via https://gaia.aip.de/tap 140336 rows
+WDs with a co-moving partner within 60 arcsec: 223 pairs: 224
+DR4 epoch astrometry: have 0 to do 2380
+DR4 not available yet or failed: BadZipFile('File is not a zip file')
+
