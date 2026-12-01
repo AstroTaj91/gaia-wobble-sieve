@@ -59,37 +59,59 @@ tg = f"{D}/targets_wd50.csv"; tw = f"{D}/twins_wd50.csv"; q3 = f"{D}/targets_dr3
 COLS = """source_id, ra, dec, parallax, parallax_error, pmra, pmdec, phot_g_mean_mag, bp_rp, ruwe,
     astrometric_excess_noise, astrometric_excess_noise_sig, ipd_frac_multi_peak, ipd_gof_harmonic_amplitude,
     visibility_periods_used, astrometric_n_good_obs_al, non_single_star"""
+# ESA's archive is down for maintenance before DR4, so fall back to partner data centres with full DR3 copies.
+SERVICES = [("https://gea.esac.esa.int/tap-server/tap", "gaiadr3.gaia_source"),
+            ("https://gaia.aip.de/tap", "gaiadr3.gaia_source")]
+
+
+def dr3_query(where, cols):
+    import pyvo
+    last = None
+    for url, table in SERVICES:
+        try:
+            svc = pyvo.dal.TAPService(url)
+            r = svc.run_async(f"select {cols} from {table} where {where}", maxrec=5_000_000).to_table().to_pandas()
+            note("DR3 query OK via", url, len(r), "rows")
+            return r
+        except Exception as e:
+            last = e; note("DR3 query failed via", url, repr(e)[:200])
+    raise last
+
+
 if not os.path.exists(tg):
     try:
-        from astroquery.gaia import Gaia
-        Gaia.ROW_LIMIT = -1
-        j = Gaia.launch_job_async(f"""select {COLS} from gaiadr3.gaia_source
-            where parallax > 20 and parallax_over_error > 10 and bp_rp is not null
-            and phot_g_mean_mag + 5*log10(parallax/100) > 10 + 2.6*bp_rp""")
-        wd = j.get_results().to_pandas(); wd.to_csv(tg, index=False); wd.to_csv(q3, index=False)
+        wd = dr3_query("parallax > 20 and parallax_over_error > 10 and bp_rp is not null "
+                       "and phot_g_mean_mag + 5*log10(parallax/100) > 10 + 2.6*bp_rp", COLS)
+        wd.to_csv(tg, index=False); wd.to_csv(q3, index=False)
         note("WD targets within 50 pc (DR3 colour-magnitude cut):", len(wd))
     except Exception as e:
         note("targets FAILED", repr(e)[:300]); traceback.print_exc()
 
 if os.path.exists(tg) and not os.path.exists(tw):
     try:
-        from astroquery.gaia import Gaia
-        from astropy.table import Table
-        Gaia.ROW_LIMIT = -1
+        from scipy.spatial import cKDTree
         wd = pd.read_csv(tg)
-        up = Table.from_pandas(wd[["source_id", "ra", "dec", "parallax", "parallax_error", "pmra", "pmdec"]])
-        j = Gaia.launch_job_async(f"""select u.source_id as source_id1, g.source_id as source_id2,
-            DISTANCE(POINT(u.ra, u.dec), POINT(g.ra, g.dec))*3600 as sep_arcsec,
-            g.parallax as parallax2, g.phot_g_mean_mag as g2, g.bp_rp as bp_rp2, g.ruwe as ruwe2
-            from tap_upload.wd as u join gaiadr3.gaia_source as g
-            on 1 = CONTAINS(POINT(g.ra, g.dec), CIRCLE(u.ra, u.dec, 60.0/3600))
-            where g.source_id != u.source_id
-            and ABS(g.parallax - u.parallax) < 3*SQRT(g.parallax_error*g.parallax_error + u.parallax_error*u.parallax_error) + 0.5
-            and SQRT(POWER(g.pmra - u.pmra, 2) + POWER(g.pmdec - u.pmdec, 2)) < 0.1*SQRT(u.pmra*u.pmra + u.pmdec*u.pmdec) + 3""",
-            upload_resource=up, upload_table_name="wd")
-        t = j.get_results().to_pandas(); t.to_csv(tw, index=False)
+        nb = dr3_query("parallax > 15", "source_id, ra, dec, parallax, parallax_error, pmra, pmdec, phot_g_mean_mag, bp_rp, ruwe")
+        def xyz(df):
+            ra, de = np.radians(df.ra.values), np.radians(df.dec.values)
+            return np.column_stack([np.cos(de) * np.cos(ra), np.cos(de) * np.sin(ra), np.sin(de)])
+        tree = cKDTree(xyz(nb))
+        rad = 2 * np.sin(np.radians(60 / 3600) / 2)
+        rows = []
+        for i, hits in enumerate(tree.query_ball_point(xyz(wd), rad)):
+            u = wd.iloc[i]
+            for h in hits:
+                g = nb.iloc[h]
+                if g.source_id == u.source_id: continue
+                dplx = abs(g.parallax - u.parallax); tol = 3 * np.hypot(g.parallax_error, u.parallax_error) + 0.5
+                dpm = np.hypot(g.pmra - u.pmra, g.pmdec - u.pmdec); pmtol = 0.1 * np.hypot(u.pmra, u.pmdec) + 3
+                if dplx < tol and dpm < pmtol:
+                    sep = np.degrees(np.arccos(np.clip(xyz(u.to_frame().T) @ xyz(g.to_frame().T).T, -1, 1)))[0, 0] * 3600
+                    rows.append(dict(source_id1=int(u.source_id), source_id2=int(g.source_id), sep_arcsec=sep,
+                                     parallax2=g.parallax, g2=g.phot_g_mean_mag, bp_rp2=g.bp_rp, ruwe2=g.ruwe))
+        t = pd.DataFrame(rows, columns=["source_id1", "source_id2", "sep_arcsec", "parallax2", "g2", "bp_rp2", "ruwe2"])
+        t.to_csv(tw, index=False)
         note("WDs with a co-moving partner within 60 arcsec:", t.source_id1.nunique(), "pairs:", len(t))
-        # partners join the epoch-astrometry download list
         extra = t[["source_id2"]].rename(columns={"source_id2": "source_id"})
         pd.concat([pd.read_csv(q3), extra], ignore_index=True).drop_duplicates("source_id").to_csv(q3, index=False)
     except Exception as e:
