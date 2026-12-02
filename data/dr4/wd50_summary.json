@@ -1,0 +1,31 @@
+{
+ "utc_start": "2026-12-02 11:18",
+ "input": "data/targets_wd50.csv",
+ "n_dr3_ids": 2178,
+ "map_rows": 2315,
+ "dr3_ids_with_dr4_counterpart": 2174,
+ "dr3_ids_with_probable_match": 2154,
+ "dr3_id_unchanged": 2115,
+ "gaia_source_error": "HTTPError('Error 500:\\nCannot invoke &quot;java.util.List.iterator()&quot; because &quot;results&quot; is null')",
+ "nss_two_body_orbit_error": "HTTPError('Error 500:\\nCannot invoke &quot;java.util.List.iterator()&quot; because &quot;results&quot; is null')",
+ "nss_acceleration_astro_rows": 15,
+ "nss_acceleration_astro_sources": 15,
+ "nss_acceleration_astro_solution_types": {
+  "JerkColour": 15
+ },
+ "nss_non_linear_spectro_error": "HTTPError('Error 500:\\nCannot invoke &quot;java.util.List.iterator()&quot; because &quot;results&quot; is null')",
+ "rvs_two_body_orbit_error": "HTTPError('Error 500:\\nCannot invoke &quot;java.util.List.iterator()&quot; because &quot;results&quot; is null')",
+ "rv_combined_orbital_solutions_error": "HTTPError('Error 500:\\nCannot invoke &quot;java.util.List.iterator()&quot; because &quot;results&quot; is null')",
+ "vari_eclipsing_binary_error": "HTTPError('Error 500:\\nCannot invoke &quot;java.util.List.iterator()&quot; because &quot;results&quot; is null')",
+ "nss_multiplicity_rows": 146,
+ "nss_multiplicity_sources": 146,
+ "gaia_exoplanet_candidates_rows": 6,
+ "gaia_exoplanet_candidates_sources": 6,
+ "gaia_exoplanet_candidates_solution_types": {
+  "Orbital": 3,
+  "OrbitalAlternative": 1,
+  "DR3 OrbitalTargetedSearch": 1,
+  "OrbitalAlternativeJerk": 1
+ },
+ "utc_end": "2026-12-02 11:33"
+}
