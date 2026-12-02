@@ -1,5 +1,5 @@
 {
- "utc": "2026-12-02 11:11:40",
+ "utc": "2026-12-02 21:35:01",
  "astroquery_version": "0.4.12",
  "valid_retrieval_types": [
   "EPOCH_PHOTOMETRY",
@@ -153,20 +153,14 @@
   "gaiadr4.xp_summary"
  ],
  "n_tables_total": 368,
- "tap_ok": {
-  "gaiadr4.gaia_source": [
-   2206764027867431936,
-   2206764646342735360,
-   2206764715068082176
-  ]
- },
  "tap_error": {
-  "gaiadr4.gaia_source_lite": "HTTPError('Error 400: \\nCannot parse query \\'SELECT TOP 3 source_id, ra, dec, parallax FROM gaiadr4.gaia_source_lite\\' for job \\'3df63004-ee41-11f1-983c-bc97e148b76b-O\\': 5 unresolved identifiers: gaia_source_lite [l.1 c.48 - l.1 c.72], source_id [l.1 c.14 - l.1 c.23], ra [l.1 c.25 - l.1 c.27], dec "
+  "gaiadr4.gaia_source": "HTTPError('Error 429:\\nUser (anonymous) has reached the maximum number of jobs allowed per user in the queue (50). Please wait until this queue gets released.')",
+  "gaiadr4.gaia_source_lite": "HTTPError('Error 429:\\nUser (anonymous) has reached the maximum number of jobs allowed per user in the queue (50). Please wait until this queue gets released.')"
  },
  "test_source_id": 458558784733311232,
  "datalink": {
-  "INDIVIDUAL": "ERROR HTTPError(\"Error 500:\\nThe 'INDIVIDUAL' data structure has been deprecated - use 'DATAMODEL_STANDARD' instead\\n\\nCannot process request: 'https://gea.esac.esa.int/data-server/data' (req: Reqid: anonymous-4170eb39-ee41-11f1-828e-3cfdfe8b0770, retrieval access: DIRECT, retrieval type: EPOCH_ASTROMETRY",
-  "COMBINED": "ERROR HTTPError(\"Error 500:\\nInvalid Data Structure parameter: 'COMBINED', valid ones are: DATAMODEL_GAIA, DATAMODEL_STANDARD\\n\\nCannot process request: 'https://gea.esac.esa.int/data-server/data' (req: Reqid: anonymous-4450b2b4-ee41-11f1-828e-3cfdfe8b0770, retrieval access: DIRECT, retrieval type: EPOCH_",
-  "RAW": "ERROR HTTPError(\"Error 500:\\nThe 'RAW' data structure has been deprecated - use 'DATAMODEL_GAIA' instead\\n\\nCannot process request: 'https://gea.esac.esa.int/data-server/data' (req: Reqid: anonymous-493b8c6c-ee41-11f1-828e-3cfdfe8b0770, retrieval access: DIRECT, retrieval type: EPOCH_ASTROMETRY, compressi"
+  "INDIVIDUAL": "ERROR HTTPError(\"Error 500:\\nThe 'INDIVIDUAL' data structure has been deprecated - use 'DATAMODEL_STANDARD' instead\\n\\nCannot process request: 'https://gea.esac.esa.int/data-server/data' (req: Reqid: anonymous-4be4aa01-ee98-11f1-828e-3cfdfe8b0770, retrieval access: DIRECT, retrieval type: EPOCH_ASTROMETRY",
+  "COMBINED": "ERROR RemoteDisconnected('Remote end closed connection without response')",
+  "RAW": "ERROR HTTPError(\"Error 500:\\nThe 'RAW' data structure has been deprecated - use 'DATAMODEL_GAIA' instead\\n\\nCannot process request: 'https://gea.esac.esa.int/data-server/data' (req: Reqid: anonymous-6b0f5560-ee98-11f1-828e-3cfdfe8b0770, retrieval access: DIRECT, retrieval type: EPOCH_ASTROMETRY, compressi"
  }
 }
