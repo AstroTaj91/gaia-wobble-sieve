@@ -35,7 +35,7 @@ def upload(ids, path, colname):
 
 out = {"utc_start": time.strftime("%Y-%m-%d %H:%M", time.gmtime()), "input": src}
 try:
-    ids3 = pd.read_csv(src)[col].dropna().astype("int64")
+    ids3 = pd.read_csv(src, usecols=[col], dtype={col: str})[col].dropna().astype("int64")
     out["n_dr3_ids"] = int(ids3.nunique())
     up3 = upload(ids3, f"{pre}_up3.xml", "dr3_id")
     mp = job("SELECT n.* FROM gaiadr4.dr3_neighbourhood AS n JOIN tap_upload.ids3 AS u ON n.dr3_source_id = u.dr3_id",
