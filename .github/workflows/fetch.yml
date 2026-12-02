@@ -1,8 +1,5 @@
 name: fetch
 on:
-  push:
-    branches: [main]
-    paths: ["tools/**", ".github/workflows/**", "requests/**"]
   workflow_dispatch:
   schedule:
     - cron: "17 */2 2-6 12 *"   # every 2 hours, 2-6 December: catch the DR4 release
