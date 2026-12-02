@@ -30,3 +30,6 @@ DR4 not available yet or failed: BadZipFile('File is not a zip file')
 2026-12-02 11:08 UTC DR4 epoch astrometry: have 0 to do 2380
 DR4 not available yet or failed: HTTPError('Error 503:\n<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">\n<html><head>\n<title>503 Service Unavailable</title>\n</head><body>\n<h1>Service Unavailable</h1>\n<p>The server is temporarily unable to service your\nrequest due to maintenance downtime or capacity\nproblems. Please try aga
 
+2026-12-02 11:17 UTC DR4 epoch astrometry: have 0 to do 2380
+DR4 not available yet or failed: RemoteDisconnected('Remote end closed connection without response')
+
