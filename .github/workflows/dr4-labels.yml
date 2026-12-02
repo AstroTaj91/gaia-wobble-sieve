@@ -1,0 +1,29 @@
+name: dr4-labels
+on:
+  workflow_dispatch:
+    inputs:
+      ids:   { description: "CSV with DR3 source_ids", default: "data/targets_wd50.csv" }
+      col:   { description: "ID column", default: "source_id" }
+      out:   { description: "output prefix", default: "data/dr4/wd50" }
+permissions:
+  contents: write
+concurrency: { group: dr4-archive, cancel-in-progress: false }
+jobs:
+  labels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install --upgrade pyvo astroquery pandas numpy astropy
+      - run: python tools/dr4_labels.py "${{ inputs.ids }}" "${{ inputs.col }}" "${{ inputs.out }}"
+      - name: commit
+        if: always()
+        run: |
+          rm -f ${{ inputs.out }}_up*.xml
+          git config user.name "wobble-sieve-bot"; git config user.email "actions@users.noreply.github.com"
+          git add data/dr4 || true
+          git commit -m "DR4 labels for ${{ inputs.ids }}: $(date -u +%F' '%H:%M)" || exit 0
+          git pull --rebase -X ours origin main || true
+          git push origin HEAD:main
