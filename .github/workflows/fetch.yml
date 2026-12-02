@@ -17,7 +17,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install pyvo astroquery pyarrow pandas numpy astropy scipy gaiasupdate
+      - run: pip install --upgrade pyvo astroquery pyarrow pandas numpy astropy scipy gaiasupdate
+      - run: python tools/probe_dr4.py || true
       - run: python tools/fetch.py
       - run: python tools/run_sieve.py || true
       - name: commit
