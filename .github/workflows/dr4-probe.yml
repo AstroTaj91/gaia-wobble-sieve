@@ -1,0 +1,22 @@
+name: dr4-probe
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install --upgrade pyvo astroquery pandas numpy astropy
+      - run: python tools/probe_dr4.py
+      - name: commit
+        run: |
+          git config user.name "wobble-sieve-bot"; git config user.email "actions@users.noreply.github.com"
+          git add results/dr4_probe.json
+          git commit -m "dr4 probe: $(date -u +%F' '%H:%M)" || exit 0
+          git pull --rebase -X ours origin main || true
+          git push origin HEAD:main
