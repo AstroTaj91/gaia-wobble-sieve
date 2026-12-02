@@ -1,0 +1,6 @@
+{
+ "utc": "2026-12-02 11:11",
+ "schema_rows": 508,
+ "exoplanet_candidates_rows": 9595,
+ "fatal": "hood\", dr3_ids, cols=\"*\", id_col=c3)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/gaia-wobble-sieve/gaia-wobble-sieve/tools/dr4lookup.py\", line 42, in by_ids\n    parts.append(tap(f\"SELECT {cols} FROM {table} WHERE {id_col} IN ({idl})\"))\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/gaia-wobble-sieve/gaia-wobble-sieve/tools/dr4lookup.py\", line 19, in tap\n    job = G.launch_job_async(q) if use_async else G.launch_job(q)\n                                                  ^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/astroquery/gaia/core.py\", line 1183, in launch_job\n    return TapPlus.launch_job(self, query=query, name=name,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/astroquery/utils/tap/core.py\", line 346, in launch_job\n    raise requests.exceptions.HTTPError(\nrequests.exceptions.HTTPError: Error 429:\nUser (anonymous) has reached the maximum number of jobs allowed per user in the queue (50). Please wait until this queue gets released.\n"
+}
