@@ -30,3 +30,6 @@ for name, q in Q.items():
     time.sleep(3)
 json.dump(log, open(f"{D}/log.json", "w"), indent=1)
 print(json.dumps(log, indent=1))
+for f in ("gaia_source", "nss_acceleration_astro"):
+    p = f"{D}/{f}.csv"
+    if os.path.exists(p): print(open(p).read())
