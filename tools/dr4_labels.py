@@ -63,6 +63,15 @@ try:
     # best DR4 counterpart per DR3 id: probable_match first, then smallest angular distance
     mp["pm"] = mp["probable_match"].astype(str).str.lower().isin(["true", "1"])
     best = mp.sort_values(["dr3_source_id", "pm", "angular_distance"], ascending=[True, False, True]).drop_duplicates("dr3_source_id")
+    # DR3 ids with no dr3_neighbourhood row: keep them if DR4 has a source with the same id (seen for 4/2178 WDs)
+    miss = sorted(set(ids3.astype("int64")) - set(best.dr3_source_id.astype("int64")))
+    if miss:
+        same = in_lists("gaia_source", "g.source_id", miss)
+        if len(same):
+            add = pd.DataFrame({"dr3_source_id": same.source_id.astype("int64"), "source_id": same.source_id.astype("int64"),
+                                "angular_distance": 0.0, "pm": True, "probable_match": "same_id_no_neighbourhood_row"})
+            best = pd.concat([best, add], ignore_index=True)
+        out["dr3_ids_same_id_fallback"] = int(len(same))
     best.to_csv(f"{pre}_map_best.csv", index=False)
     out["dr3_ids_with_dr4_counterpart"] = int(best.dr3_source_id.nunique())
     out["dr3_ids_with_probable_match"] = int(best.pm.sum())
