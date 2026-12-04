@@ -78,8 +78,8 @@ try:
     out["dr3_id_unchanged"] = int((best.dr3_source_id == best.source_id).sum())
     up4 = upload(best.source_id, f"{pre}_up4.xml", "dr4_id")
     tables = {
-        "gaia_source": "g.source_id, g.ruwe, g.non_single_star, g.rv_nb_transits, g.rv_renormalised_gof, g.rv_assumed_sb2, g.phot_g_mean_mag",
-        "nss_two_body_orbit": "g.*", "nss_acceleration_astro": "g.*", "nss_non_linear_spectro": "g.*",
+        "gaia_source": "g.source_id, g.ruwe, g.rv_nb_transits, g.rv_renormalised_gof, g.rv_assumed_sb2, g.phot_g_mean_mag",
+        "nss_two_body_orbit": "g.source_id, g.solution_type, g.subtype, g.period, g.period_error, g.eccentricity, g.significance, g.mass_function, g.flags",  # g.* breaks astropy (char 50x field) "nss_acceleration_astro": "g.*", "nss_non_linear_spectro": "g.*",
         "rvs_two_body_orbit": "g.*", "rv_combined_orbital_solutions": "g.*", "vari_eclipsing_binary": "g.*",
         "nss_multiplicity": "g.*", "gaia_exoplanet_candidates": "g.*",
     }
