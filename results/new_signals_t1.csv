@@ -1,22 +1,22 @@
-source_id,kind,P_d,a0,dchi2,jerk_frac,uwe,plx,old_verdict,m2_mjup,halves,scan,alias,verdict_4dec
-2018864362679341824,WD,3313.8,33.456,3737112.4,0.96,172.59,28.2,CANDIDATE,254.9,34.723/34.533,0.1,,acceleration explains it; stellar-mass companion if real
-1688618481786030336,WD,1726.5,3.836,6992.7,0.97,10.9,27.5,CANDIDATE,38.3,6.165/3.240,0.07,,acceleration explains it
-2019493008463741824,WD,31.5,43.832,3485.7,0.3,5.77,1.3,flagged: period at a Gaia scanning-law alias; explained by scan angle alone,4972880411.1,36.995/48.479,1.03,Gaia spin-axis precession,period at a Gaia scanning-law alias; explained by scan angle alone; stellar-mass companion if real
-2019696005793747200,WD,181.9,56.659,1431.8,0.25,3.74,1.0,flagged: period at a Gaia scanning-law alias; explained by scan angle alone; period ambiguous,772974861.6,49.678/49.782,1.13,half year;one year,period at a Gaia scanning-law alias; explained by scan angle alone; period ambiguous; stellar-mass companion if real
-1820678800528443776,WD,42.6,0.543,1169.9,0.22,4.92,21.3,flagged: period ambiguous,86.6,0.609/0.577,0.44,,period ambiguous; stellar-mass companion if real
-2024442803617966208,WD,32.2,24.811,746.2,0.16,4.2,6.3,flagged: period at a Gaia scanning-law alias; explained by scan angle alone,8032891.6,40.073/20.197,0.71,Gaia spin-axis precession,period at a Gaia scanning-law alias; explained by scan angle alone; stellar-mass companion if real
-1836068939603425408,WD,46.0,18.907,691.5,0.05,3.07,-1.2,flagged: explained by scan angle alone; orbit size differs between the two halves of the data,,19.173/82.180,1.58,,explained by scan angle alone; orbit size differs between the two halves of the data
-1831553382794173824,WD,46.5,0.051,108.7,0.36,3.55,67.4,CANDIDATE,2.2,0.069/0.091,0.15,,survives (T1)
-1703379704562897280,WD,53.9,0.22,91.6,0.27,1.95,29.8,flagged: period at a Gaia scanning-law alias,20.1,0.274/0.217,0.29,~54-day feature seen in DR4 pre-release data (arXiv:2611.08282),period at a Gaia scanning-law alias
-2015603344284544768,WD,20.5,0.92,81.7,0.01,1.57,21.7,CANDIDATE,273.9,0.911/0.957,0.14,,period at the 20 d search edge; stellar-mass companion if real
-1686708050268594944,WD,34.3,0.08,76.6,0.1,1.94,37.7,flagged: period ambiguous,7.7,0.084/0.107,0.27,,period ambiguous
-2024985481361040384,WD,25.3,0.065,76.5,0.11,2.06,33.1,CANDIDATE,8.8,0.058/0.087,0.3,,survives (T1)
-2855386170682263424,WD,47.0,1.379,74.5,0.1,2.56,35.5,flagged: orbit size differs between the two halves of the data,128.6,11.347/1.947,0.36,,orbit size differs between the two halves of the data; stellar-mass companion if real
-943770757800160384,WD,26.3,0.075,68.6,0.2,2.59,58.5,flagged: period at a Gaia scanning-law alias; period ambiguous,5.6,0.080/0.112,0.25,~54-day feature seen in DR4 pre-release data (arXiv:2611.08282),period at a Gaia scanning-law alias; period ambiguous
-2545590733671247744,WD,21.8,0.661,65.2,0.09,1.7,23.3,flagged: explained by scan angle alone; period ambiguous,161.4,0.918/0.464,0.69,,explained by scan angle alone; period ambiguous; stellar-mass companion if real
-2064272612307218176,WD,26.4,0.087,63.6,0.28,2.33,24.9,flagged: period at a Gaia scanning-law alias,15.3,0.066/0.121,0.09,~54-day feature seen in DR4 pre-release data (arXiv:2611.08282),period at a Gaia scanning-law alias
-2516322146457318144,WD,320.8,0.087,57.7,0.36,2.24,37.7,CANDIDATE,1.9,0.123/0.276,0.34,,survives (T1)
-2693940725141960192,WD,370.2,0.162,57.6,0.3,2.23,44.3,flagged: period at a Gaia scanning-law alias,2.7,0.106/0.136,0.05,one year,period at a Gaia scanning-law alias
-2632174216341948160,WD,33.4,1.534,57.3,0.39,1.56,19.9,flagged: period ambiguous,389.1,1.425/1.128,0.05,,period ambiguous; stellar-mass companion if real
-1431783457574556672,WD,25.1,0.053,55.4,0.18,1.9,91.3,flagged: period ambiguous,2.6,0.099/0.058,0.15,,period ambiguous
-2456160271800004096,WD,91.3,0.905,51.8,0.1,1.47,39.3,flagged: period at a Gaia scanning-law alias; orbit size differs between the two halves of the data,45.3,16.492/0.932,0.14,half year,period at a Gaia scanning-law alias; orbit size differs between the two halves of the data
+source_id,kind,P_d,a0,dchi2,jerk_frac,uwe,plx,old_verdict,m2_mjup,halves,scan,alias,verdict_4dec,dchi2_scaled
+2018864362679341824,WD,3313.8,33.456,3737112.4,0.96,172.58739612647324,28.2,CANDIDATE,254.9,34.723/34.533,0.1,,acceleration explains it; stellar-mass companion if real,125.5
+1688618481786030336,WD,1726.5,3.836,6992.7,0.97,10.900006442900134,27.5,CANDIDATE,38.3,6.165/3.240,0.07,,acceleration explains it,58.9
+2019493008463741824,WD,31.5,43.832,3485.7,0.3,5.769552009428465,1.3,flagged: period at a Gaia scanning-law alias; explained by scan angle alone,4972880411.1,36.995/48.479,1.03,Gaia spin-axis precession,period at a Gaia scanning-law alias; explained by scan angle alone; stellar-mass companion if real,104.7
+2019696005793747200,WD,181.9,56.659,1431.8,0.25,3.7388531460329113,1.0,flagged: period at a Gaia scanning-law alias; explained by scan angle alone; period ambiguous,772974861.6,49.678/49.782,1.13,half year;one year,period at a Gaia scanning-law alias; explained by scan angle alone; period ambiguous; stellar-mass companion if real,102.4
+1820678800528443776,WD,42.6,0.543,1169.9,0.22,4.920621299165025,21.3,flagged: period ambiguous,86.6,0.609/0.577,0.44,,period ambiguous; stellar-mass companion if real,48.3
+2024442803617966208,WD,32.2,24.811,746.2,0.16,4.200499095805597,6.3,flagged: period at a Gaia scanning-law alias; explained by scan angle alone,8032891.6,40.073/20.197,0.71,Gaia spin-axis precession,period at a Gaia scanning-law alias; explained by scan angle alone; stellar-mass companion if real,42.3
+1836068939603425408,WD,46.0,18.907,691.5,0.05,3.0676314145145045,-1.2,flagged: explained by scan angle alone; orbit size differs between the two halves of the data,,19.173/82.180,1.58,,explained by scan angle alone; orbit size differs between the two halves of the data,73.5
+1831553382794173824,WD,46.5,0.051,108.7,0.36,3.554926277075244,67.4,CANDIDATE,2.2,0.069/0.091,0.15,,noise once errors are scaled to the real scatter,8.6
+1703379704562897280,WD,53.9,0.22,91.6,0.27,1.954045430736866,29.8,flagged: period at a Gaia scanning-law alias,20.1,0.274/0.217,0.29,~54-day feature seen in DR4 pre-release data (arXiv:2611.08282),noise once errors are scaled to the real scatter,24.0
+2015603344284544768,WD,20.5,0.92,81.7,0.01,1.574919808672466,21.7,CANDIDATE,273.9,0.911/0.957,0.14,,noise once errors are scaled to the real scatter,32.9
+1686708050268594944,WD,34.3,0.08,76.6,0.1,1.9396899934063825,37.7,flagged: period ambiguous,7.7,0.084/0.107,0.27,,noise once errors are scaled to the real scatter,20.4
+2024985481361040384,WD,25.3,0.065,76.5,0.11,2.0568873695776566,33.1,CANDIDATE,8.8,0.058/0.087,0.3,,noise once errors are scaled to the real scatter,18.1
+2855386170682263424,WD,47.0,1.379,74.5,0.1,2.563862164751043,35.5,flagged: orbit size differs between the two halves of the data,128.6,11.347/1.947,0.36,,noise once errors are scaled to the real scatter,11.3
+943770757800160384,WD,26.3,0.075,68.6,0.2,2.5893970067007395,58.5,flagged: period at a Gaia scanning-law alias; period ambiguous,5.6,0.080/0.112,0.25,~54-day feature seen in DR4 pre-release data (arXiv:2611.08282),noise once errors are scaled to the real scatter,10.2
+2545590733671247744,WD,21.8,0.661,65.2,0.09,1.6980993458377895,23.3,flagged: explained by scan angle alone; period ambiguous,161.4,0.918/0.464,0.69,,noise once errors are scaled to the real scatter,22.6
+2064272612307218176,WD,26.4,0.087,63.6,0.28,2.331869436088404,24.9,flagged: period at a Gaia scanning-law alias,15.3,0.066/0.121,0.09,~54-day feature seen in DR4 pre-release data (arXiv:2611.08282),noise once errors are scaled to the real scatter,11.7
+2516322146457318144,WD,320.8,0.087,57.7,0.36,2.2392471055465832,37.7,CANDIDATE,1.9,0.123/0.276,0.34,,noise once errors are scaled to the real scatter,11.5
+2693940725141960192,WD,370.2,0.162,57.6,0.3,2.2265542613811573,44.3,flagged: period at a Gaia scanning-law alias,2.7,0.106/0.136,0.05,one year,noise once errors are scaled to the real scatter,11.6
+2632174216341948160,WD,33.4,1.534,57.3,0.39,1.5576639605149585,19.9,flagged: period ambiguous,389.1,1.425/1.128,0.05,,noise once errors are scaled to the real scatter,23.6
+1431783457574556672,WD,25.1,0.053,55.4,0.18,1.898503835822811,91.3,flagged: period ambiguous,2.6,0.099/0.058,0.15,,noise once errors are scaled to the real scatter,15.4
+2456160271800004096,WD,91.3,0.905,51.8,0.1,1.4743507754829066,39.3,flagged: period at a Gaia scanning-law alias; orbit size differs between the two halves of the data,45.3,16.492/0.932,0.14,half year,noise once errors are scaled to the real scatter,23.8

@@ -10,7 +10,9 @@ import numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from sieve import core, twin
 
-DCHI2_MIN = 50.0   # from injection tests: nulls stay below ~35 for ~60-150 transits; margin for 3000 targets
+DCHI2_MIN = 50.0   # raw threshold (kept for reference)
+DCHI2_SCALED_MIN = 35.0  # added 4 Dec 2026: dchi2 / uwe^2. Real DR4 per-transit errors are 2-5x too small for many
+                         # targets; noise-only simulations at each star's own scatter peak at ~21-28 (40 trials, 4 stars).
 M_WD = 0.6         # default white-dwarf mass (solar masses) when the catalogue gives none
 
 
@@ -25,6 +27,7 @@ def run_file(df, ids=None):
             R = core.analyse(T, n=2000)
             R.pop("periodogram")
             R["source_id"] = int(s)
+            R["dchi2_scaled"] = R["dchi2"] / max(R["uwe"], 1.0) ** 2   # conservative: a real orbit also inflates uwe
             if R["parallax"] > 0:
                 R["m2_msun_if_wd"] = core.companion_mass_msun(R["a0_mas"], R["parallax"], R["P_d"], M_WD)
                 R["m2_mjup_if_wd"] = R["m2_msun_if_wd"] / 9.546e-4
@@ -37,6 +40,8 @@ def run_file(df, ids=None):
 def verdict(r):
     if r.dchi2 < DCHI2_MIN:
         return "no signal"
+    if r.get("dchi2_scaled", r.dchi2) < DCHI2_SCALED_MIN:
+        return "no signal once errors are scaled to the star's real scatter"
     flags = []
     if r.alias: flags.append("period at a Gaia scanning-law alias")
     if r.dchi2_scan_harmonics > 0.5 * r.dchi2: flags.append("explained by scan angle alone")
