@@ -119,6 +119,46 @@ def periodogram(T, sig, pmin_d=20, pmax_d=4000, n=2500, eccs=(0.0, 0.3, 0.6), np
     return Ps * 365.25, best, arg
 
 
+def periodogram_short(T, sig, pmin_d=1.5, pmax_d=20.0, oversample=5):
+    """Short-period search (added 4 Dec 2026): circular orbits only, grid uniform in frequency
+    (spacing 1/(oversample*baseline)), so 1.5-20 d is covered without gaps. Same linear model as periodogram()."""
+    t = T.t.values
+    base = (t.max() - t.min()) * 365.25
+    f = np.arange(1 / pmax_d, 1 / pmin_d, 1 / (oversample * base))
+    Ps = (1 / f)[::-1]
+    A5 = design5(T) / sig[:, None]
+    y = T.w.values / sig
+    yy = y @ y
+    s, c = np.sin(T.th.values), np.cos(T.th.values)
+    best = np.full(len(Ps), np.inf); arg = [None] * len(Ps)
+    for i0 in range(0, len(Ps), 400):
+        P = (Ps[i0:i0 + 400] / 365.25)[:, None]
+        M = np.mod(2 * np.pi * t[None, :] / P, 2 * np.pi)
+        X, Y = np.cos(M), np.sin(M)
+        Ao = np.stack([X * s, Y * s, X * c, Y * c], -1) / sig[None, :, None]
+        A = np.concatenate([np.broadcast_to(A5, Ao.shape[:2] + (5,)), Ao], -1)
+        N = np.einsum("kni,knj->kij", A, A); b = np.einsum("kni,n->ki", A, y)
+        x = np.linalg.solve(N, b[..., None])[..., 0]
+        chi = yy - np.einsum("ki,ki->k", x, b)
+        best[i0:i0 + 400] = chi
+        for j in range(len(chi)):
+            arg[i0 + j] = (0.0, 0.0, x[j])
+    return Ps, best, arg
+
+
+def poly_motion_chi2(T, sig):
+    """Competing non-orbital explanations (added 4 Dec 2026): constant acceleration and acceleration + jerk.
+    Returns chi2 for 5-parameter, acceleration (7) and jerk (9) models plus the fitted acceleration (mas/yr^2)."""
+    s, c, t = np.sin(T.th.values), np.cos(T.th.values), T.t.values
+    X5 = design5(T)
+    Xa = np.column_stack([X5, s * t ** 2 / 2, c * t ** 2 / 2])
+    Xj = np.column_stack([Xa, s * t ** 3 / 6, c * t ** 3 / 6])
+    _, _, c5 = wls(X5, T.w.values, sig)
+    xa, _, ca = wls(Xa, T.w.values, sig)
+    _, _, cj = wls(Xj, T.w.values, sig)
+    return c5, ca, cj, xa[5:7]
+
+
 def scan_harmonic_chi2(T, sig, r5):
     """How much of the single-star residual is explained by a function of scan angle alone
     (signature of a marginally resolved pair or a scan-angle systematic, not of orbital motion)."""
@@ -128,12 +168,15 @@ def scan_harmonic_chi2(T, sig, r5):
     return chi
 
 
-def analyse(T, jitter=0.0, pmin_d=20, pmax_d=4000, n=2500):
+def analyse(T, jitter=0.0, pmin_d=20, pmax_d=4000, n=2500, short_pmin_d=None):
     sig = np.sqrt(T.e.values ** 2 + jitter ** 2)
     x5, r5, chi5 = wls(design5(T), T.w.values, sig)
     dof5 = len(T) - 5
     uwe = np.sqrt(chi5 / dof5)
     P, chi, arg = periodogram(T, sig, pmin_d, pmax_d, n)
+    if short_pmin_d:  # optional short-period extension (circular), merged into one periodogram
+        Ps, chis, args = periodogram_short(T, sig, short_pmin_d, pmin_d)
+        P = np.concatenate([Ps, P]); chi = np.concatenate([chis, chi]); arg = list(args) + list(arg)
     k = int(np.argmin(chi)); e, tp, x = arg[k]
     a0 = thiele_innes_to_a0(x[5], x[6], x[7], x[8])
     dchi = chi5 - chi[k]
@@ -150,7 +193,10 @@ def analyse(T, jitter=0.0, pmin_d=20, pmax_d=4000, n=2500):
         Ao = np.column_stack([design5(Th), orbit_cols(Th, P[k] / 365.25, e, tp)])
         xh, _, _ = wls(Ao, Th.w.values, sig[m.values])
         half.append(thiele_innes_to_a0(*xh[5:9]))
+    _, chia, chij, g = poly_motion_chi2(T, sig)
     return dict(n_transits=len(T), parallax=x5[2], pmra=x5[3], pmdec=x5[4], uwe=uwe, chi2_5p=chi5,
+                dchi2_accel=chi5 - chia, dchi2_jerk=chi5 - chij, accel_ra=g[0], accel_dec=g[1],
+                baseline_d=(T.t.max() - T.t.min()) * 365.25,
                 P_d=P[k], e=e, a0_mas=a0, dchi2=dchi, dchi2_second_peak=dchi2nd, alias=";".join(alias),
                 dchi2_scan_harmonics=harm, a0_half1=half[0], a0_half2=half[1],
                 periodogram=(P, chi5 - chi))

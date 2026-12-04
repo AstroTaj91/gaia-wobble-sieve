@@ -74,6 +74,8 @@ def verdict(r):
     h1, h2 = r.a0_half1, r.a0_half2
     if min(h1, h2) > 0 and max(h1, h2) / min(h1, h2) > 3: f.append("halves disagree")
     if np.isfinite(r.twin_shared_fraction) and r.twin_shared_fraction > 0.5: f.append("partner shows same signal")
+    if np.isfinite(r.twin_shared_fraction) and r.twin_shared_fraction < -0.15 and r.get("dchi2_jerk", 0) > 0.5 * r.dchi2: f.append("partner moves the opposite way (pair's own orbit)")
+    if r.get("dchi2_jerk", 0) >= 0.9 * r.dchi2: f.append("acceleration explains it")
     return "passes killers (T1)" if not f else "flagged: " + "; ".join(f)
 
 

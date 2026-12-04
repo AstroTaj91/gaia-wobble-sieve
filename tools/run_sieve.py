@@ -45,6 +45,10 @@ def verdict(r):
     if min(h1, h2) > 0 and max(h1, h2) / min(h1, h2) > 3: flags.append("orbit size differs between the two halves of the data")
     if isinstance(r.get("twin_shared_fraction"), float) and np.isfinite(r.twin_shared_fraction) and r.twin_shared_fraction > 0.5:
         flags.append("partner star shows the same signal")
+    if np.isfinite(r.get("twin_shared_fraction", np.nan)) and r.twin_shared_fraction < -0.15 and r.get("dchi2_jerk", 0) > 0.5 * r.dchi2:
+        flags.append("partner moves the opposite way (the pair's own orbit)")
+    if r.get("dchi2_jerk", 0) >= 0.9 * r.dchi2:
+        flags.append("a simple acceleration explains it (long-period companion, not a resolved orbit)")
     return "CANDIDATE" if not flags else "flagged: " + "; ".join(flags)
 
 
