@@ -1,0 +1,13 @@
+{
+ "utc": "2026-12-04 02:42",
+ "sources_with_epoch_data": 11,
+ "twin_test_stein2051": {
+  "n_shared": 64.0,
+  "shared_fraction": -0.2849435278377458,
+  "shared_fraction_err": 0.039271749834487266,
+  "corr": -0.5073783281272709
+ },
+ "dpac_nss_two_body_orbit_rows": 6,
+ "dpac_nss_acceleration_astro_rows": 4,
+ "dpac_gaia_exoplanet_candidates_rows": 7
+}

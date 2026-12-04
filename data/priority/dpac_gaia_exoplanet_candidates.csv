@@ -1,0 +1,8 @@
+source_id,gaia_candidate_id,gaia_confirmed_id,known_system,origin,solution_type,comments
+5867776696271127424,Gaia-ASOI-06167,,,ExoProba,Orbital,
+2349916559152267008,Gaia-ASOI-06653,,,ExoProba,OrbitalAlternative,
+470826482637310848,Gaia-ASOI-01310,,,ExoProba,OrbitalPoorlyConstrained,
+4698424845771339520,Gaia-ASOI-00008,,,Gaia DR3,DR3 OrbitalTargetedSearch,SPURIOUS
+2552928187080872832,Gaia-ASOI-07932,,,ExoProba,OrbitalAlternativeJerk,
+643183348419998336,Gaia-ASOI-01464,,,LowmassProba,Orbital,
+1711005951573009792,Gaia-ASOI-02222,,,ExoProba,Orbital,
