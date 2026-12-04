@@ -18,7 +18,7 @@ def checkpoint(msg):
         return
     cmds = [["git", "add", "data/dr4_epoch", "results/fetch_log.txt"],
             ["git", "-c", "user.name=wobble-sieve-bot", "-c", "user.email=actions@users.noreply.github.com", "commit", "-q", "-m", msg],
-            ["git", "pull", "-q", "--rebase", "-X", "ours", "origin", "main"], ["git", "push", "-q", "origin", "HEAD:main"]]
+            ["git", "pull", "-q", "--rebase", "--autostash", "-X", "ours", "origin", "main"], ["git", "push", "-q", "origin", "HEAD:main"]]
     for c in cmds:
         subprocess.run(c, capture_output=True)
 

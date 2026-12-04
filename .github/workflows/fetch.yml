@@ -24,7 +24,7 @@ jobs:
           git config user.name "wobble-sieve-bot"; git config user.email "actions@users.noreply.github.com"
           git add data/dr4_epoch results/fetch_log.txt || true
           git commit -m "epoch data: $(date -u +%F' '%H:%M)" || true
-          git pull --rebase -X ours origin main || true
+          git pull --rebase --autostash -X ours origin main || true
           git push origin HEAD:main || true
       - name: sieve
         if: always()
@@ -35,5 +35,5 @@ jobs:
         run: |
           git add -A data results || true
           git commit -m "sieve: $(date -u +%F' '%H:%M)" || exit 0
-          git pull --rebase -X ours origin main || true
+          git pull --rebase --autostash -X ours origin main || true
           git push origin HEAD:main
