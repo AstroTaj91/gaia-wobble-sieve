@@ -1,0 +1,22 @@
+name: epoch-probe
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
+concurrency: { group: dr4-archive, cancel-in-progress: false }
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install --upgrade pyvo astroquery pandas numpy astropy pyarrow
+      - run: python tools/probe_epoch.py
+      - name: commit
+        if: always()
+        run: |
+          git config user.name "wobble-sieve-bot"; git config user.email "actions@users.noreply.github.com"
+          git add results/dr4_epoch_probe.json || true
+          git commit -m "DR4 epoch probe: $(date -u +%F' '%H:%M)" || exit 0
+          git pull --rebase -X ours origin main || true
+          git push origin HEAD:main

@@ -5,6 +5,7 @@ on:
       ids:   { description: "CSV with DR3 source_ids", default: "data/targets_wd50.csv" }
       col:   { description: "ID column", default: "source_id" }
       out:   { description: "output prefix", default: "data/dr4/wd50" }
+      only:  { description: "comma list of tables to (re)run; blank = all", default: "" }
 permissions:
   contents: write
 concurrency: { group: dr4-archive, cancel-in-progress: false }
@@ -17,7 +18,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install --upgrade pyvo astroquery pandas numpy astropy
-      - run: python tools/dr4_labels.py "${{ inputs.ids }}" "${{ inputs.col }}" "${{ inputs.out }}"
+      - run: python tools/dr4_labels.py "${{ inputs.ids }}" "${{ inputs.col }}" "${{ inputs.out }}" "${{ inputs.only }}"
       - name: commit
         if: always()
         run: |

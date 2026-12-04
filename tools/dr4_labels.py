@@ -9,6 +9,7 @@ import numpy as np, pandas as pd
 from astropy.table import Table
 
 src, col, pre = sys.argv[1], sys.argv[2], sys.argv[3]
+only = set(sys.argv[4].split(",")) if len(sys.argv) > 4 and sys.argv[4] else set()  # optional: rerun only these tables
 os.makedirs(os.path.dirname(pre) or ".", exist_ok=True)
 from astroquery.gaia import Gaia
 Gaia.ROW_LIMIT = -1
@@ -27,13 +28,30 @@ def job(q, up, name, tries=6):
     raise RuntimeError("gave up: archive still busy")
 
 
+def in_lists(t, cols, ids, batch=250):
+    """Fallback when the archive's upload join breaks (seen on DR4 release day): plain IN lists, one at a time."""
+    parts = []
+    for k in range(0, len(ids), batch):
+        idl = ",".join(str(i) for i in ids[k:k + batch])
+        q = f"SELECT {cols} FROM gaiadr4.{t} AS g WHERE g.source_id IN ({idl})"
+        for i in range(6):
+            try:
+                parts.append(Gaia.launch_job(q, verbose=False).get_results().to_pandas()); break
+            except Exception as e:
+                if i == 5: raise
+                print("  retry", repr(e)[:80], flush=True); time.sleep(60 * (i + 1))
+        time.sleep(3)
+    return pd.concat(parts, ignore_index=True) if parts else pd.DataFrame()
+
+
 def upload(ids, path, colname):
     t = Table({colname: np.array(sorted(set(int(i) for i in ids)), dtype=np.int64)})
     t.write(path, format="votable", overwrite=True)
     return path
 
 
-out = {"utc_start": time.strftime("%Y-%m-%d %H:%M", time.gmtime()), "input": src}
+prev = json.load(open(f"{pre}_summary.json")) if os.path.exists(f"{pre}_summary.json") else {}
+out = {**prev, "utc_start": time.strftime("%Y-%m-%d %H:%M", time.gmtime()), "input": src}
 try:
     ids3 = pd.read_csv(src, usecols=[col], dtype={col: str})[col].dropna().astype("int64")
     out["n_dr3_ids"] = int(ids3.nunique())
@@ -58,8 +76,14 @@ try:
     }
     for t, cols in tables.items():
         try:
-            d = job(f"SELECT {cols} FROM gaiadr4.{t} AS g JOIN tap_upload.ids4 AS u ON g.source_id = u.dr4_id", up4, "ids4")
+            if only and t not in only: continue
+            try:
+                d = job(f"SELECT {cols} FROM gaiadr4.{t} AS g JOIN tap_upload.ids4 AS u ON g.source_id = u.dr4_id", up4, "ids4")
+            except Exception as e1:
+                print(t, "upload join failed, falling back to ID lists:", repr(e1)[:120], flush=True)
+                d = in_lists(t, cols, best.source_id.astype("int64").tolist())
             d.to_csv(f"{pre}_{t}.csv", index=False)
+            out.pop(f"{t}_error", None)
             out[f"{t}_rows"] = len(d); out[f"{t}_sources"] = int(d.source_id.nunique()) if len(d) else 0
             if "solution_type" in d.columns and len(d):
                 out[f"{t}_solution_types"] = d.solution_type.astype(str).value_counts().to_dict()
