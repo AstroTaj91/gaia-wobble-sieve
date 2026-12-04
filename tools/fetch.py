@@ -7,11 +7,22 @@
 3. From 2 Dec 2026: DR4 epoch astrometry for every target and twin, in batches, once the archive serves it.
 Every step is skipped if its output already exists, so the job can run repeatedly.
 """
-import io, os, sys, json, time, zipfile, urllib.request, traceback
+import io, os, sys, json, time, zipfile, urllib.request, traceback, subprocess
 import numpy as np, pandas as pd
 
 D = "data"; os.makedirs(D, exist_ok=True)
 log = []
+def checkpoint(msg):
+    """Commit and push downloaded epoch data mid-run (GitHub Actions only), so a timeout can't lose it."""
+    if not os.environ.get("GITHUB_ACTIONS"):
+        return
+    cmds = [["git", "add", "data/dr4_epoch", "results/fetch_log.txt"],
+            ["git", "-c", "user.name=wobble-sieve-bot", "-c", "user.email=actions@users.noreply.github.com", "commit", "-q", "-m", msg],
+            ["git", "pull", "-q", "--rebase", "-X", "ours", "origin", "main"], ["git", "push", "-q", "origin", "HEAD:main"]]
+    for c in cmds:
+        subprocess.run(c, capture_output=True)
+
+
 def note(*a):
     s = " ".join(str(x) for x in a); print(s, flush=True); log.append(s)
 
@@ -132,10 +143,10 @@ if os.path.exists(q3):
         if f.endswith(".ids"): done |= set(int(x) for x in open(f"{ea_dir}/{f}").read().split())
     todo = [i for i in ids if i not in done]
     note("DR4 epoch astrometry: have", len(done), "to do", len(todo))
-    B = 10; t0 = time.time(); fails = 0; nsaved = 0
+    B = 10; t0 = time.time(); fails = 0; nsaved = 0; last_ckpt = time.time()
     k = 0
     while k < len(todo):
-        if time.time() - t0 > 4 * 3600 or fails >= 8:
+        if time.time() - t0 > 3 * 3600 or fails >= 8:
             note("stopping: time cap or", fails, "failures in a row"); break
         chunk = todo[k:k + B]
         try:
@@ -166,6 +177,8 @@ if os.path.exists(q3):
             name = f"{ea_dir}/empty_{int(time.time())}_{k}"
         open(name + ".ids", "w").write("\n".join(str(i) for i in chunk))
         k += len(chunk)
+        if time.time() - last_ckpt > 25 * 60:
+            checkpoint(f"epoch checkpoint: {k} of {len(todo)} requested this run"); last_ckpt = time.time()
         time.sleep(2)
     note("epoch astrometry saved for", nsaved, "of", len(todo), "requested this run")
 
