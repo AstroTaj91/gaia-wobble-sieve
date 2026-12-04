@@ -20,3 +20,10 @@ source_id,kind,P_d,a0,dchi2,jerk_frac,uwe,plx,old_verdict,m2_mjup,halves,scan,al
 2632174216341948160,WD,33.4,1.534,57.3,0.39,1.5576639605149585,19.9,flagged: period ambiguous,389.1,1.425/1.128,0.05,,noise once errors are scaled to the real scatter,23.6
 1431783457574556672,WD,25.1,0.053,55.4,0.18,1.898503835822811,91.3,flagged: period ambiguous,2.6,0.099/0.058,0.15,,noise once errors are scaled to the real scatter,15.4
 2456160271800004096,WD,91.3,0.905,51.8,0.1,1.4743507754829066,39.3,flagged: period at a Gaia scanning-law alias; orbit size differs between the two halves of the data,45.3,16.492/0.932,0.14,half year,noise once errors are scaled to the real scatter,23.8
+859567752163281792,,28.3,0.134,70.4,,,35.6,,15.7,,,,"LEAD (T1): passes all killers; no acceleration (2%); sky neighbours quiet; ~16 MJup if dark; needs MCMC, alias check, literature",40.2
+1575357587146077056,,41.0,0.118,59.8,,,50.1,,7.6,,,,"LEAD (T1): passes all killers; no acceleration (9%); sky neighbours quiet; ~8 MJup if dark; needs MCMC, alias check, literature",37.2
+822352371643412352,,28.5,1.275,81.4,,,24.2,,271.4,,,,stellar-mass companion if real (~0.26 Msun; red colour suggests WD+M); DR4 RUWE 1.02 is odd for a 1.3 mas wobble,43.4
+1580009552123749888,,21.4,0.419,51.5,,,21.5,,107.3,,,,stellar-mass companion if real (~0.1 Msun); period near 20 d search edge,51.5
+624510170646474112,,30.4,0.629,84.8,,,,,125.6,,,,halves disagree,35.7
+1852685236061370496,,364.3,6.344,80.8,,,,,301.4,,,,one-year alias; scan angle; halves disagree,41.6
+926002203218885504,,55.6,0.176,61.0,,,,,18.0,,,,period ambiguous; halves disagree,36.5
