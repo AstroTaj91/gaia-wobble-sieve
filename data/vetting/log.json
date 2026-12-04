@@ -1,0 +1,10 @@
+{
+ "utc": "2026-12-04 06:26",
+ "gaia_source": 3,
+ "resolved_pair_orbit": 0,
+ "nss_two_body_orbit_supp_error_votable": "E01(\"None:?:?: E01: Invalid size specifier '50x' for a char field (in field 'original_solution_types')\")",
+ "nss_two_body_orbit_supp": 0,
+ "nss_acceleration_astro_supp": 0,
+ "nss_acceleration_astro": 1,
+ "schema": 296
+}

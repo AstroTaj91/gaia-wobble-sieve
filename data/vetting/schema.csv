@@ -1,0 +1,297 @@
+table_name,column_name,description
+gaiadr4.nss_acceleration_astro,correlations,Vector form of the upper triangle of the correlation matrix
+gaiadr4.nss_acceleration_astro,astrometric_n_obs_al,Total astrometric CCD observations in AL considered
+gaiadr4.nss_acceleration_astro,solution_type,NSS model adopted
+gaiadr4.nss_acceleration_astro,rv_used_in_astrometry,Assumed radial velocity of the source used in the astrometric solution
+gaiadr4.nss_acceleration_astro,pmra,Proper motion in right ascension direction
+gaiadr4.nss_acceleration_astro,dec_error,Standard error of declination
+gaiadr4.nss_acceleration_astro,ra_error,Standard error of right ascension
+gaiadr4.nss_acceleration_astro,pmdec,Proper motion in declination direction
+gaiadr4.nss_acceleration_astro,pmdec_error,Standard error of proper motion in declination direction
+gaiadr4.nss_acceleration_astro,pmra_error,Standard error of proper motion in right ascension direction
+gaiadr4.nss_acceleration_astro,dec,Declination
+gaiadr4.nss_acceleration_astro,ra,Right ascension
+gaiadr4.nss_acceleration_astro,derivative_acceleration_ra_error,Standard error of Time derivative of the acceleration in RA
+gaiadr4.nss_acceleration_astro,astrometric_excess_noise,Rescaled Excess noise of the source
+gaiadr4.nss_acceleration_astro,derivative_acceleration_ra,Time derivative of the accel. in RA
+gaiadr4.nss_acceleration_astro,acceleration_rho_error,"Standard error of the coefficient relating, at catalogue epoch, the radius vector to the acceleration"
+gaiadr4.nss_acceleration_astro,ruwe,Renormalised unit weight error
+gaiadr4.nss_acceleration_astro,rv_used,Availability and use of radial velocity
+gaiadr4.nss_acceleration_astro,derivative_acceleration_dec,Time derivative of the accel. in DEC
+gaiadr4.nss_acceleration_astro,d_ra_var_bary,Offset in RA of the variable star with respect to the barycentre
+gaiadr4.nss_acceleration_astro,astrometric_jitter,Uncorrelated astrometric jitter term
+gaiadr4.nss_acceleration_astro,derivative_acceleration_dec_var,Time derivative of the acceleration of the variable star in DEC
+gaiadr4.nss_acceleration_astro,derivative_acceleration_ra_var_error,Standard error of Time derivative of the acceleration of the variable star in RA
+gaiadr4.nss_acceleration_astro,pseudocolour,Astrometrically determined pseudo-colour of the source
+gaiadr4.nss_acceleration_astro,astrometric_n_good_obs_al,Total astrometric CCD observations in AL actually used
+gaiadr4.nss_acceleration_astro,acceleration_ra_error,Standard error of Acceleration in RA
+gaiadr4.nss_acceleration_astro,solution_id,Solution Identifier
+gaiadr4.nss_acceleration_astro,astrometric_sigma5d_max,The longest semi-major axis of the 5-d error ellipsoid
+gaiadr4.nss_acceleration_astro,d_ra_var_bary_error,Standard error of Offset in RA of the variable star with respect to the barycentre
+gaiadr4.nss_acceleration_astro,flux_factor_cms_vim,Fcms / <Fg> flux factor
+gaiadr4.nss_acceleration_astro,pm_dec_var_bary,Proper motion of the variable star in DEC with respect to the barycentre
+gaiadr4.nss_acceleration_astro,pm_ra_var_bary,Proper motion of the variable star in RA with respect to the barycentre
+gaiadr4.nss_acceleration_astro,astrometric_chi2_al,AL chi-square value
+gaiadr4.nss_acceleration_astro,matched_observations_used,Matched FOV transits used in the AGIS solution
+gaiadr4.nss_acceleration_astro,flags,Quality flag for the achieved NSS solution
+gaiadr4.nss_acceleration_astro,gof,Goodness of fit in the Hipparcos sense
+gaiadr4.nss_acceleration_astro,derivative_acceleration_ra_var,Time derivative of the acceleration of the variable star in RA
+gaiadr4.nss_acceleration_astro,significance,The significance of the solution (i.e. how worth keeping a model is)
+gaiadr4.nss_acceleration_astro,obj_func_value,Value of the objective function at the solution
+gaiadr4.nss_acceleration_astro,tuwe,Transit unit-weight error
+gaiadr4.nss_acceleration_astro,visibility_periods_available,Number of visibility periods available
+gaiadr4.nss_acceleration_astro,pseudocolour_error,Standard error of the pseudo-colour of the source
+gaiadr4.nss_acceleration_astro,d_dec_var_bary,Offset in DEC of the variable star with respect to the barycentre
+gaiadr4.nss_acceleration_astro,acceleration_dec,Acceleration in DEC
+gaiadr4.nss_acceleration_astro,visibility_periods_used,Number of visibility periods used
+gaiadr4.nss_acceleration_astro,acceleration_dec_error,Standard error of Acceleration in DEC
+gaiadr4.nss_acceleration_astro,blended,Source update flag indicating use of blended transits
+gaiadr4.nss_acceleration_astro,d_dec_var_bary_error,Standard error of Offset in DEC of the variable star with respect to the barycentre
+gaiadr4.nss_acceleration_astro,derivative_acceleration_dec_error,Standard error of Time derivative of the acceleration in DEC
+gaiadr4.nss_acceleration_astro,derivative_acceleration_dec_var_error,Standard error of Time derivative of the acceleration of the variable star in DEC
+gaiadr4.nss_acceleration_astro,efficiency,Significance of the solution (i.e. how worth keeping a model is)
+gaiadr4.nss_acceleration_astro,flux_factor_cms_vim_error,Standard error of reference flux factor
+gaiadr4.nss_acceleration_astro,nu_eff_used_in_astrometry,Effective wavenumber of the source used in the astrometric solution
+gaiadr4.nss_acceleration_astro,pm_dec_var_bary_error,Standard error of Proper motion of the variable star in DEC with respect to the barycentre
+gaiadr4.nss_acceleration_astro,pm_ra_var_bary_error,Standard error of Proper motion of the variable star in RA with respect to the barycentre
+gaiadr4.nss_acceleration_astro,ref_flux_g,Reference flux in the G band
+gaiadr4.nss_acceleration_astro,tuwe_uncertainty_rescaled,Have the transit-binned uncertainties been multiplied by the TUWE?
+gaiadr4.nss_acceleration_astro,acceleration_ra,Acceleration in RA
+gaiadr4.nss_acceleration_astro,acceleration_rho,"Coefficient relating, at catalogue epoch, the radius vector to the acceleration"
+gaiadr4.nss_acceleration_astro,parallax,Parallax
+gaiadr4.nss_acceleration_astro,parallax_error,Standard error of parallax
+gaiadr4.nss_acceleration_astro,source_id,Source Identifier
+gaiadr4.nss_acceleration_astro_supp,ra,Right ascension
+gaiadr4.nss_acceleration_astro_supp,pmra,Proper motion in right ascension direction
+gaiadr4.nss_acceleration_astro_supp,rv_used_in_astrometry,Assumed radial velocity of the source used in the astrometric solution
+gaiadr4.nss_acceleration_astro_supp,pmdec,Proper motion in declination direction
+gaiadr4.nss_acceleration_astro_supp,dec,Declination
+gaiadr4.nss_acceleration_astro_supp,pmra_error,Standard error of proper motion in right ascension direction
+gaiadr4.nss_acceleration_astro_supp,dec_error,Standard error of declination
+gaiadr4.nss_acceleration_astro_supp,pmdec_error,Standard error of proper motion in declination direction
+gaiadr4.nss_acceleration_astro_supp,ra_error,Standard error of right ascension
+gaiadr4.nss_acceleration_astro_supp,parallax_error,Standard error of parallax
+gaiadr4.nss_acceleration_astro_supp,ref_flux_g,Reference flux in the G band
+gaiadr4.nss_acceleration_astro_supp,acceleration_ra_error,Standard error of Acceleration in RA
+gaiadr4.nss_acceleration_astro_supp,astrometric_n_good_obs_al,Total astrometric CCD observations in AL actually used
+gaiadr4.nss_acceleration_astro_supp,parallax,Parallax
+gaiadr4.nss_acceleration_astro_supp,d_dec_var_bary_error,Standard error of Offset in DEC of the variable star with respect to the barycentre
+gaiadr4.nss_acceleration_astro_supp,derivative_acceleration_dec_var_error,Standard error of Time derivative of the acceleration of the variable star in DEC
+gaiadr4.nss_acceleration_astro_supp,astrometric_sigma5d_max,The longest semi-major axis of the 5-d error ellipsoid
+gaiadr4.nss_acceleration_astro_supp,solution_id,Solution Identifier
+gaiadr4.nss_acceleration_astro_supp,nu_eff_used_in_astrometry,Effective wavenumber of the source used in the astrometric solution
+gaiadr4.nss_acceleration_astro_supp,efficiency,Significance of the solution (i.e. how worth keeping a model is)
+gaiadr4.nss_acceleration_astro_supp,derivative_acceleration_ra,Time derivative of the accel. in RA
+gaiadr4.nss_acceleration_astro_supp,astrometric_excess_noise,Rescaled Excess noise of the source
+gaiadr4.nss_acceleration_astro_supp,derivative_acceleration_ra_error,Standard error of Time derivative of the acceleration in RA
+gaiadr4.nss_acceleration_astro_supp,correlations,Vector form of the upper triangle of the correlation matrix
+gaiadr4.nss_acceleration_astro_supp,derivative_acceleration_ra_var_error,Standard error of Time derivative of the acceleration of the variable star in RA
+gaiadr4.nss_acceleration_astro_supp,pseudocolour,Astrometrically determined pseudo-colour of the source
+gaiadr4.nss_acceleration_astro_supp,derivative_acceleration_dec_var,Time derivative of the acceleration of the variable star in DEC
+gaiadr4.nss_acceleration_astro_supp,d_ra_var_bary,Offset in RA of the variable star with respect to the barycentre
+gaiadr4.nss_acceleration_astro_supp,astrometric_jitter,Uncorrelated astrometric jitter term
+gaiadr4.nss_acceleration_astro_supp,ruwe,Renormalised unit weight error
+gaiadr4.nss_acceleration_astro_supp,derivative_acceleration_dec,Time derivative of the accel. in DEC
+gaiadr4.nss_acceleration_astro_supp,rv_used,Availability and use of radial velocity
+gaiadr4.nss_acceleration_astro_supp,acceleration_rho_error,"Standard error of the coefficient relating, at catalogue epoch, the radius vector to the acceleration"
+gaiadr4.nss_acceleration_astro_supp,tuwe_uncertainty_rescaled,Have the transit-binned uncertainties been multiplied by the TUWE?
+gaiadr4.nss_acceleration_astro_supp,visibility_periods_available,Number of visibility periods available
+gaiadr4.nss_acceleration_astro_supp,pseudocolour_error,Standard error of the pseudo-colour of the source
+gaiadr4.nss_acceleration_astro_supp,tuwe,Transit unit-weight error
+gaiadr4.nss_acceleration_astro_supp,obj_func_value,Value of the objective function at the solution
+gaiadr4.nss_acceleration_astro_supp,significance,The significance of the solution (i.e. how worth keeping a model is)
+gaiadr4.nss_acceleration_astro_supp,solution_type,NSS model adopted
+gaiadr4.nss_acceleration_astro_supp,derivative_acceleration_ra_var,Time derivative of the acceleration of the variable star in RA
+gaiadr4.nss_acceleration_astro_supp,flux_factor_cms_vim_error,Standard error of reference flux factor
+gaiadr4.nss_acceleration_astro_supp,visibility_periods_used,Number of visibility periods used
+gaiadr4.nss_acceleration_astro_supp,acceleration_ra,Acceleration in RA
+gaiadr4.nss_acceleration_astro_supp,acceleration_dec,Acceleration in DEC
+gaiadr4.nss_acceleration_astro_supp,d_dec_var_bary,Offset in DEC of the variable star with respect to the barycentre
+gaiadr4.nss_acceleration_astro_supp,derivative_acceleration_dec_error,Standard error of Time derivative of the acceleration in DEC
+gaiadr4.nss_acceleration_astro_supp,source_id,Source Identifier
+gaiadr4.nss_acceleration_astro_supp,pm_dec_var_bary,Proper motion of the variable star in DEC with respect to the barycentre
+gaiadr4.nss_acceleration_astro_supp,pm_dec_var_bary_error,Standard error of Proper motion of the variable star in DEC with respect to the barycentre
+gaiadr4.nss_acceleration_astro_supp,flux_factor_cms_vim,Fcms / <Fg> flux factor
+gaiadr4.nss_acceleration_astro_supp,acceleration_rho,"Coefficient relating, at catalogue epoch, the radius vector to the acceleration"
+gaiadr4.nss_acceleration_astro_supp,blended,Source update flag indicating use of blended transits
+gaiadr4.nss_acceleration_astro_supp,d_ra_var_bary_error,Standard error of Offset in RA of the variable star with respect to the barycentre
+gaiadr4.nss_acceleration_astro_supp,gof,Goodness of fit in the Hipparcos sense
+gaiadr4.nss_acceleration_astro_supp,flags,Quality flag for the achieved NSS solution
+gaiadr4.nss_acceleration_astro_supp,matched_observations_used,Matched FOV transits used in the AGIS solution
+gaiadr4.nss_acceleration_astro_supp,pm_ra_var_bary_error,Standard error of Proper motion of the variable star in RA with respect to the barycentre
+gaiadr4.nss_acceleration_astro_supp,astrometric_chi2_al,AL chi-square value
+gaiadr4.nss_acceleration_astro_supp,acceleration_dec_error,Standard error of Acceleration in DEC
+gaiadr4.nss_acceleration_astro_supp,astrometric_n_obs_al,Total astrometric CCD observations in AL considered
+gaiadr4.nss_acceleration_astro_supp,pm_ra_var_bary,Proper motion of the variable star in RA with respect to the barycentre
+gaiadr4.nss_two_body_orbit_supp,pmdec_error,Standard error of proper motion in declination direction
+gaiadr4.nss_two_body_orbit_supp,dec_error,Standard error of declination
+gaiadr4.nss_two_body_orbit_supp,pmra,Proper motion in right ascension direction
+gaiadr4.nss_two_body_orbit_supp,ra_error,Standard error of right ascension
+gaiadr4.nss_two_body_orbit_supp,pmdec,Proper motion in declination direction
+gaiadr4.nss_two_body_orbit_supp,pmra_error,Standard error of proper motion in right ascension direction
+gaiadr4.nss_two_body_orbit_supp,rv_used_in_astrometry,Assumed radial velocity of the source used in the astrometric solution
+gaiadr4.nss_two_body_orbit_supp,dec,Declination
+gaiadr4.nss_two_body_orbit_supp,ra,Right ascension
+gaiadr4.nss_two_body_orbit_supp,astrometric_jitter,Astrometric jitter term
+gaiadr4.nss_two_body_orbit_supp,semi_amplitude_primary_error,Standard error of semi-amplitude of the primary
+gaiadr4.nss_two_body_orbit_supp,bic,Bayesian Information Criterion
+gaiadr4.nss_two_body_orbit_supp,g_thiele_innes_error,Standard error of Thiele-Innes element G
+gaiadr4.nss_two_body_orbit_supp,bp_rank,Rank of the BP-band solution
+gaiadr4.nss_two_body_orbit_supp,velocity_scan_angle_cosine1_error,Standard error of fitted cosine value of the RV scan angle model
+gaiadr4.nss_two_body_orbit_supp,flux_factor_cms_vim,Fcms / Fg flux factor
+gaiadr4.nss_two_body_orbit_supp,eclipse_time_primary,Time of mid-eclipse of the primary by the secondary
+gaiadr4.nss_two_body_orbit_supp,semi_amplitude_secondary_error,Standard error of The semiamplitude of the radial velocity curve for second component
+gaiadr4.nss_two_body_orbit_supp,phot_g_n_good_obs,Total number of G photometry measurements actually used
+gaiadr4.nss_two_body_orbit_supp,flux_factor_cms_vim_error,Standard error of reference flux factor
+gaiadr4.nss_two_body_orbit_supp,efficiency,Efficiency of the solution
+gaiadr4.nss_two_body_orbit_supp,mass_ratio_error,Standard error of Mass ratio
+gaiadr4.nss_two_body_orbit_supp,temperature_primary_error,Standard error of effective temperature of primary
+gaiadr4.nss_two_body_orbit_supp,inclination_error,Standard error of Orbital inclination
+gaiadr4.nss_two_body_orbit_supp,velocity_scan_angle_sine1,Fitted sine value of the radial velocity scan angle model
+gaiadr4.nss_two_body_orbit_supp,flags,Quality flag for the achieved NSS solution
+gaiadr4.nss_two_body_orbit_supp,eccentricity_error,Standard error of eccentricity
+gaiadr4.nss_two_body_orbit_supp,g_luminosity_ratio,Ratio of the G-band luminosity of the secondary over the primary
+gaiadr4.nss_two_body_orbit_supp,f_statistics,An F-statistic between the solution chi-square and the variance of Vrads
+gaiadr4.nss_two_body_orbit_supp,velocity_scan_angle_sine1_error,Standard error of fitted sine value of the RV scan angle model
+gaiadr4.nss_two_body_orbit_supp,original_solution_types,Original types of the solutions before combination
+gaiadr4.nss_two_body_orbit_supp,tuwe,Transit unit-weight error
+gaiadr4.nss_two_body_orbit_supp,esinw,Eccentricity times the sinus of the argument of periastron
+gaiadr4.nss_two_body_orbit_supp,inclination,Orbital inclination
+gaiadr4.nss_two_body_orbit_supp,rv_n_good_obs_primary,Total number of radial velocities actually used for the primary
+gaiadr4.nss_two_body_orbit_supp,solution_id,Solution Identifier
+gaiadr4.nss_two_body_orbit_supp,astrometric_jitter_error,Astrometric jitter standard error
+gaiadr4.nss_two_body_orbit_supp,rv_n_good_obs_secondary,Total number of radial velocities actually used for the secondary in the case of SB2
+gaiadr4.nss_two_body_orbit_supp,largest_gap_in_phase,The width of the largest gap in the phase
+gaiadr4.nss_two_body_orbit_supp,velocity_scan_angle_cosine2_error,Standard error of fitted cosine value of the RV double scan angle model
+gaiadr4.nss_two_body_orbit_supp,a_thiele_innes_error,Standard error of Thiele-Innes element A
+gaiadr4.nss_two_body_orbit_supp,mass_function,The spectroscopic mass function of the SB1 solution
+gaiadr4.nss_two_body_orbit_supp,ecosw,Eccentricity times the cosinus of the argument of periastron
+gaiadr4.nss_two_body_orbit_supp,gof,goodness of fit in the Hipparcos sense
+gaiadr4.nss_two_body_orbit_supp,esinw_error,Standard error on esinw
+gaiadr4.nss_two_body_orbit_supp,parallax,Parallax
+gaiadr4.nss_two_body_orbit_supp,fill_factor_primary_error,Standard error of Fill factor of primary
+gaiadr4.nss_two_body_orbit_supp,bootstrap_probability,Probability of the period being robust to a bootstrap procedure
+gaiadr4.nss_two_body_orbit_supp,astrometric_n_good_obs_al,Total astrometric CCD observations in AL actually used
+gaiadr4.nss_two_body_orbit_supp,eclipse_time_secondary,Time of mid-eclipse of the secondary by the primary
+gaiadr4.nss_two_body_orbit_supp,velocity_scan_angle_sine2,Fitted sine value of the radial velocity double scan angle model
+gaiadr4.nss_two_body_orbit_supp,astrometric_n_obs_al,Total astrometric CCD observations in AL considered
+gaiadr4.nss_two_body_orbit_supp,velocity_scan_angle_cosine2,Fitted cosine value of the radial velocity double scan angle model
+gaiadr4.nss_two_body_orbit_supp,eclipse_duration_secondary,Duration of secondary eclipse assuming spherical components
+gaiadr4.nss_two_body_orbit_supp,n_significant_periods,The number of significant peaks in the peridogram
+gaiadr4.nss_two_body_orbit_supp,rv_used,Availability and use of radial velocity
+gaiadr4.nss_two_body_orbit_supp,bit_index,boolean mask for the fields in the correlation matrix
+gaiadr4.nss_two_body_orbit_supp,correlations,Vector form of the upper triangle of the correlation matrix (column-major ordered)
+gaiadr4.nss_two_body_orbit_supp,temperature_secondary_error,Standard error of effective temperature of secondary
+gaiadr4.nss_two_body_orbit_supp,tuwe_uncertainty_rescaled,Have the transit-binned uncertainties been multiplied by the TUWE?
+gaiadr4.nss_two_body_orbit_supp,b_thiele_innes_error,Standard error of Thiele-Innes element B
+gaiadr4.nss_two_body_orbit_supp,f_thiele_innes_error,Standard error of Thiele-Innes element F
+gaiadr4.nss_two_body_orbit_supp,rp_rank,Rank of the RP-band solution
+gaiadr4.nss_two_body_orbit_supp,n_edge_observations,The number of observations at the edge
+gaiadr4.nss_two_body_orbit_supp,semi_major_axis_error,Standard error of Angular semi-major axis of the photocentre or of the variable component
+gaiadr4.nss_two_body_orbit_supp,rv_n_obs_primary,Total number of radial velocities considered for the primary
+gaiadr4.nss_two_body_orbit_supp,t_periastron_error,Standard error of Periastron epoch
+gaiadr4.nss_two_body_orbit_supp,phot_g_n_obs,Total number of G photometry measurements considered
+gaiadr4.nss_two_body_orbit_supp,g_rank,Rank of the G-band solution
+gaiadr4.nss_two_body_orbit_supp,fill_factor_primary,Fill factor of primary
+gaiadr4.nss_two_body_orbit_supp,fill_factor_secondary,Fill factor of secondary
+gaiadr4.nss_two_body_orbit_supp,highest_peaks_ratio,The ratio of two highest significant peaks in the peridogram
+gaiadr4.nss_two_body_orbit_supp,center_of_mass_velocity_error,Standard error of the velocity of the centre of mass
+gaiadr4.nss_two_body_orbit_supp,period,Orbital Period
+gaiadr4.nss_two_body_orbit_supp,r_l1_point_sum,L1-pointing radii of primary and secondary (in units of the semi-major axis)
+gaiadr4.nss_two_body_orbit_supp,velocity_scan_angle_cosine1,Fitted cosine value of the radial velocity scan angle model
+gaiadr4.nss_two_body_orbit_supp,obj_func_value,value of the objective function at the solution
+gaiadr4.nss_two_body_orbit_supp,sb2_orth_corr_coeff,The orthogonal correlation coefficient V2 vs V1
+gaiadr4.nss_two_body_orbit_supp,arg_periastron_error,Standard error of Argument of periastron
+gaiadr4.nss_two_body_orbit_supp,conf_spectro_period,The probability of the period for not being due to (gaussian white) noise.
+gaiadr4.nss_two_body_orbit_supp,eclipse_duration_primary,Duration of primary eclipse assuming spherical components
+gaiadr4.nss_two_body_orbit_supp,ecosw_error,Standard error on ecosw
+gaiadr4.nss_two_body_orbit_supp,fill_factor_secondary_error,Standard error of Fill factor of secondary
+gaiadr4.nss_two_body_orbit_supp,n_sucessive_empty_bins,The number of empty bins when splitting RV into bins
+gaiadr4.nss_two_body_orbit_supp,period_error,Standard error of Orbital Period
+gaiadr4.nss_two_body_orbit_supp,pos_ascending_node_error,Standard error of the ascending node
+gaiadr4.nss_two_body_orbit_supp,ref_flux_g,Reference flux in the G band
+gaiadr4.nss_two_body_orbit_supp,r_pole_sum,Sum of the polar radii of primary and secondary (in units of the semi-major axis)
+gaiadr4.nss_two_body_orbit_supp,r_sphere_sum,Sum of the radii of sphere having the same volume as the primary and secondary (in units of the semi-major axis
+gaiadr4.nss_two_body_orbit_supp,rv_n_obs_secondary,Total number of radial velocities considered for the secondary in the case of SB2
+gaiadr4.nss_two_body_orbit_supp,significance,The significance of the solution (i.e. how worth keeping a model is)
+gaiadr4.nss_two_body_orbit_supp,temperature_ratio,Ratio of the effective temperatures
+gaiadr4.nss_two_body_orbit_supp,temperature_ratio_definition,Code defining which fitting scenario did apply to the effective temperature
+gaiadr4.nss_two_body_orbit_supp,temperature_ratio_error,Standard error of the ratio of the effective temperatures
+gaiadr4.nss_two_body_orbit_supp,velocity_scan_angle_sine2_error,Standard error of fitted sine value of the RV double scan angle model
+gaiadr4.nss_two_body_orbit_supp,arg_periastron,Argument of periastron
+gaiadr4.nss_two_body_orbit_supp,a_thiele_innes,Thiele-Innes element A
+gaiadr4.nss_two_body_orbit_supp,b_thiele_innes,Thiele-Innes element B
+gaiadr4.nss_two_body_orbit_supp,center_of_mass_velocity,The velocity of the centre of mass
+gaiadr4.nss_two_body_orbit_supp,eccentricity,eccentricity
+gaiadr4.nss_two_body_orbit_supp,f_thiele_innes,Thiele-Innes element F
+gaiadr4.nss_two_body_orbit_supp,g_thiele_innes,Thiele-Innes element G
+gaiadr4.nss_two_body_orbit_supp,mass_ratio,Mass ratio
+gaiadr4.nss_two_body_orbit_supp,parallax_error,Standard error of parallax
+gaiadr4.nss_two_body_orbit_supp,pos_ascending_node,Position angle of the ascending node
+gaiadr4.nss_two_body_orbit_supp,semi_amplitude_primary,Semi-amplitude of the radial velocity curve for first component
+gaiadr4.nss_two_body_orbit_supp,semi_amplitude_secondary,The semiamplitude of the radial velocity curve for second component
+gaiadr4.nss_two_body_orbit_supp,semi_major_axis,Angular semi-major axis of the photocentre or of the variable component
+gaiadr4.nss_two_body_orbit_supp,solution_type,NSS model adopted
+gaiadr4.nss_two_body_orbit_supp,source_id,Source Identifier
+gaiadr4.nss_two_body_orbit_supp,subtype,NSS model sub-type
+gaiadr4.nss_two_body_orbit_supp,temperature_primary,Effective temperature of primary
+gaiadr4.nss_two_body_orbit_supp,temperature_secondary,Effective temperature of secondary
+gaiadr4.nss_two_body_orbit_supp,t_periastron,Periastron epoch
+gaiadr4.resolved_pair_orbit,pmdec,Proper motion in Declination direction
+gaiadr4.resolved_pair_orbit,pmra_error,Standard error of proper motion in Right Ascension direction
+gaiadr4.resolved_pair_orbit,pmdec_error,Standard error of proper motion in Declination direction
+gaiadr4.resolved_pair_orbit,ra_error,Standard error of Right Ascension
+gaiadr4.resolved_pair_orbit,dec,Declination
+gaiadr4.resolved_pair_orbit,pmra,Proper motion in Right Ascension direction
+gaiadr4.resolved_pair_orbit,dec_error,Standard error of Declination
+gaiadr4.resolved_pair_orbit,rv_used_in_astrometry,Assumed radial velocity of the source used in the astrometric solution
+gaiadr4.resolved_pair_orbit,ra,Right Ascension
+gaiadr4.resolved_pair_orbit,parallax_bias_secondary_error,Standard error of the parallax bias correction of the secondary
+gaiadr4.resolved_pair_orbit,pseudocolour_secondary,Astrometrically estimated pseudocolour of the secondary
+gaiadr4.resolved_pair_orbit,parallax_error,Standard error of parallax
+gaiadr4.resolved_pair_orbit,eccentricity_upper,Upper confidence level (84th percentile) of the eccentricity
+gaiadr4.resolved_pair_orbit,period_upper,Upper confidence level (84th percentile) of the period
+gaiadr4.resolved_pair_orbit,inclination,Orbital inclination
+gaiadr4.resolved_pair_orbit,period_lower,Lower confidence level (16th percentile) of the period
+gaiadr4.resolved_pair_orbit,eccentricity_lower,Lower confidence level (16th percentile) of the eccentricity
+gaiadr4.resolved_pair_orbit,mass_ratio_error,Standard error of Mass ratio
+gaiadr4.resolved_pair_orbit,parallax_bias_secondary,Parallax bias correction of the secondary
+gaiadr4.resolved_pair_orbit,masses_correlation,Correlation between primary and secondary masses
+gaiadr4.resolved_pair_orbit,pos_ascending_node,Position angle of the ascending node
+gaiadr4.resolved_pair_orbit,parallax_bias_primary,Parallax bias correction of the primary
+gaiadr4.resolved_pair_orbit,gof,goodness of fit in the Hipparcos sense
+gaiadr4.resolved_pair_orbit,mass_primary_lower,Lower confidence level (16th percentile) of the primary mass
+gaiadr4.resolved_pair_orbit,semi_major_axis_upper,Upper confidence level (84th percentile) of the semi-major axis
+gaiadr4.resolved_pair_orbit,phot_g_mag_primary_origin,Origin of the G-band magnitude of the primary
+gaiadr4.resolved_pair_orbit,phot_g_mag_secondary_origin,Origin of the G-band magnitude of the secondary
+gaiadr4.resolved_pair_orbit,mass_secondary_upper,Upper confidence level (84th percentile) of the secondary mass
+gaiadr4.resolved_pair_orbit,mass_primary_upper,Upper confidence level (84th percentile) of the primary mass
+gaiadr4.resolved_pair_orbit,pseudocolour_primary_error,Standard error of the pseudocolour of the primary
+gaiadr4.resolved_pair_orbit,semi_major_axis,semi-major axis of the relative orbit
+gaiadr4.resolved_pair_orbit,pos_ascending_node_error,Standard error of the ascending node
+gaiadr4.resolved_pair_orbit,phot_g_mag_secondary_error,Standard error of the G-band magintude of the secondary
+gaiadr4.resolved_pair_orbit,astrometric_jitter_secondary_error,Astrometric jitter standard error of the secondary
+gaiadr4.resolved_pair_orbit,arg_periastron,Argument of periastron
+gaiadr4.resolved_pair_orbit,pseudocolour_secondary_error,Standard error of the pseudocolour of the secondary
+gaiadr4.resolved_pair_orbit,t_periastron,Periastron epoch
+gaiadr4.resolved_pair_orbit,period,Orbital Period
+gaiadr4.resolved_pair_orbit,phot_g_mag_primary_error,Standard error of the G-band magintude of the primary
+gaiadr4.resolved_pair_orbit,astrometric_jitter_primary,Astrometric jitter term of the primary
+gaiadr4.resolved_pair_orbit,arg_periastron_error,Standard error of Argument of periastron
+gaiadr4.resolved_pair_orbit,inclination_error,Standard error of Orbital inclination
+gaiadr4.resolved_pair_orbit,astrometric_jitter_secondary,Astrometric jitter term of the secondary
+gaiadr4.resolved_pair_orbit,t_periastron_error,Standard error of Periastron epoch
+gaiadr4.resolved_pair_orbit,pseudocolour_primary,Astrometrically estimated pseudocolour of the primary
+gaiadr4.resolved_pair_orbit,eccentricity,eccentricity
+gaiadr4.resolved_pair_orbit,astrometric_jitter_primary_error,Astrometric jitter standard error of the primary
+gaiadr4.resolved_pair_orbit,mass_secondary_lower,Lower confidence level (16th percentile) of the secondary mass
+gaiadr4.resolved_pair_orbit,semi_major_axis_lower,Lower confidence level (16th percentile) of the semi-major axis
+gaiadr4.resolved_pair_orbit,flag,Flag on the orbit quality
+gaiadr4.resolved_pair_orbit,mass_primary,Primary mass
+gaiadr4.resolved_pair_orbit,mass_ratio,Mass ratio
+gaiadr4.resolved_pair_orbit,mass_secondary,Secondary mass
+gaiadr4.resolved_pair_orbit,parallax,Parallax
+gaiadr4.resolved_pair_orbit,phot_g_mag_primary,G-band magnitude of the primary
+gaiadr4.resolved_pair_orbit,phot_g_mag_secondary,G-band magnitude of the secondary
+gaiadr4.resolved_pair_orbit,source_id,Source Identifier for the primary source
+gaiadr4.resolved_pair_orbit,source_id_secondary,Source Identifier for the secondary source
