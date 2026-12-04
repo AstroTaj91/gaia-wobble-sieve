@@ -39,3 +39,6 @@ DR4 not available yet or failed: RemoteDisconnected('Remote end closed connectio
 2026-12-03 21:41 UTC DR4 epoch astrometry: have 0 to do 2380
 DR4 not available yet or failed: RemoteDisconnected('Remote end closed connection without response')
 
+2026-12-04 02:00 UTC DR4 epoch astrometry: have 0 to do 2380
+DR4 not available yet or failed: RemoteDisconnected('Remote end closed connection without response')
+
