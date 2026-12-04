@@ -52,3 +52,84 @@ batch 460 failed: RemoteDisconnected('Remote end closed connection without respo
 stopping: time cap or 0 failures in a row
 epoch astrometry saved for 520 of 2380 requested this run
 
+2026-12-04 09:42 UTC DR4 epoch astrometry: have 520 to do 1860
+batch 10 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 20 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 30 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 30 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 60 s
+batch 30 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 90 s
+batch size now 5
+batch 30 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 120 s
+batch 35 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 45 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 45 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 60 s
+batch 85 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 90 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 90 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 60 s
+batch 90 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 90 s
+batch size now 2
+batch 90 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 120 s
+batch 90 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 150 s
+batch 90 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 180 s
+batch 90 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 210 s
+batch 92 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 92 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 60 s
+batch 92 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 90 s
+batch 92 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 120 s
+batch 92 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 150 s
+batch 94 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 94 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 60 s
+batch 96 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 96 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 60 s
+batch 96 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 90 s
+batch 96 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 120 s
+batch 96 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 150 s
+batch 98 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 98 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 60 s
+batch 98 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 90 s
+batch 98 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 120 s
+batch 98 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 150 s
+batch 106 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 106 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 60 s
+batch 106 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 90 s
+batch 110 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 110 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 60 s
+batch 114 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 116 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 118 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 118 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 60 s
+batch 118 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 90 s
+batch 122 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 122 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 60 s
+batch 124 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 128 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 128 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 60 s
+batch 130 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 132 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 132 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 60 s
+batch 132 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 90 s
+batch 132 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 120 s
+batch 134 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 134 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 60 s
+batch 140 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 140 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 60 s
+batch 144 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 144 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 60 s
+batch 148 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 148 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 60 s
+batch 148 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 90 s
+batch 148 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 120 s
+batch 152 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 152 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 60 s
+batch 152 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 90 s
+batch 154 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 154 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 60 s
+batch 154 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 90 s
+batch 154 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 120 s
+batch 154 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 150 s
+batch 154 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 180 s
+batch 154 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 210 s
+batch 154 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 240 s
+stopping: time cap or 8 failures in a row
+epoch astrometry saved for 154 of 1860 requested this run
+
