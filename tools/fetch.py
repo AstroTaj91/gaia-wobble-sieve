@@ -132,13 +132,13 @@ if os.path.exists(q3):
         if f.endswith(".ids"): done |= set(int(x) for x in open(f"{ea_dir}/{f}").read().split())
     todo = [i for i in ids if i not in done]
     note("DR4 epoch astrometry: have", len(done), "to do", len(todo))
-    B = 200; t0 = time.time()
+    B = 100; t0 = time.time()
     for k in range(0, len(todo), B):
         if time.time() - t0 > 4 * 3600: break
         chunk = todo[k:k + B]
         try:
             res = Gaia.load_data(ids=chunk, data_release=REL, retrieval_type="EPOCH_ASTROMETRY",
-                                 format="votable", data_structure="INDIVIDUAL")
+                                 format="votable", data_structure="DATAMODEL_GAIA")  # DR4: INDIVIDUAL retired
         except Exception as e:
             note("DR4 not available yet or failed:", repr(e)[:300]); break
         frames = []
