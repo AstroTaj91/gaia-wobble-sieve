@@ -1,22 +1,18 @@
 {
- "utc_start": "2026-12-02 11:18",
+ "utc_start": "2026-12-04 01:52",
  "input": "data/targets_wd50.csv",
  "n_dr3_ids": 2178,
  "map_rows": 2315,
  "dr3_ids_with_dr4_counterpart": 2174,
  "dr3_ids_with_probable_match": 2154,
  "dr3_id_unchanged": 2115,
- "gaia_source_error": "HTTPError('Error 500:\\nCannot invoke &quot;java.util.List.iterator()&quot; because &quot;results&quot; is null')",
- "nss_two_body_orbit_error": "HTTPError('Error 500:\\nCannot invoke &quot;java.util.List.iterator()&quot; because &quot;results&quot; is null')",
+ "gaia_source_error": "HTTPError('Error 400: \\nCannot parse query \\'SELECT  TOP 2000 g.source_id, g.ruwe, g.non_single_star, g.rv_nb_transits, g.rv_renormalised_gof, g.rv_assumed_sb2, g.phot_g_mean_mag FROM gaiadr4.gaia_source AS g WHERE g.source_id IN (1268321022907264,8578256576520320,14862584004642688,19693180966870656",
+ "nss_two_body_orbit_error": "E01(\"None:?:?: E01: Invalid size specifier '50x' for a char field (in field 'original_solution_types')\")",
  "nss_acceleration_astro_rows": 15,
  "nss_acceleration_astro_sources": 15,
  "nss_acceleration_astro_solution_types": {
   "JerkColour": 15
  },
- "nss_non_linear_spectro_error": "HTTPError('Error 500:\\nCannot invoke &quot;java.util.List.iterator()&quot; because &quot;results&quot; is null')",
- "rvs_two_body_orbit_error": "HTTPError('Error 500:\\nCannot invoke &quot;java.util.List.iterator()&quot; because &quot;results&quot; is null')",
- "rv_combined_orbital_solutions_error": "HTTPError('Error 500:\\nCannot invoke &quot;java.util.List.iterator()&quot; because &quot;results&quot; is null')",
- "vari_eclipsing_binary_error": "HTTPError('Error 500:\\nCannot invoke &quot;java.util.List.iterator()&quot; because &quot;results&quot; is null')",
  "nss_multiplicity_rows": 146,
  "nss_multiplicity_sources": 146,
  "gaia_exoplanet_candidates_rows": 6,
@@ -27,5 +23,13 @@
   "DR3 OrbitalTargetedSearch": 1,
   "OrbitalAlternativeJerk": 1
  },
- "utc_end": "2026-12-02 11:33"
+ "utc_end": "2026-12-04 02:30",
+ "nss_non_linear_spectro_rows": 0,
+ "nss_non_linear_spectro_sources": 0,
+ "rvs_two_body_orbit_rows": 0,
+ "rvs_two_body_orbit_sources": 0,
+ "rv_combined_orbital_solutions_rows": 0,
+ "rv_combined_orbital_solutions_sources": 0,
+ "vari_eclipsing_binary_rows": 1,
+ "vari_eclipsing_binary_sources": 1
 }
