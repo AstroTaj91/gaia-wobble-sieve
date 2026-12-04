@@ -133,3 +133,21 @@ batch 154 failed: RemoteDisconnected('Remote end closed connection without respo
 stopping: time cap or 8 failures in a row
 epoch astrometry saved for 154 of 1860 requested this run
 
+2026-12-04 11:20 UTC DR4 epoch astrometry: have 674 to do 1706
+batch 0 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 40 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 50 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 50 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 60 s
+batch 80 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 80 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 60 s
+batch 80 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 90 s
+batch size now 5
+batch 80 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 120 s
+batch 80 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 150 s
+batch 80 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 180 s
+batch size now 2
+batch 80 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 210 s
+batch 80 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 240 s
+stopping: time cap or 8 failures in a row
+epoch astrometry saved for 80 of 1706 requested this run
+
