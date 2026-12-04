@@ -1,0 +1,22 @@
+name: priority
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
+concurrency: { group: priority, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install --upgrade pyvo astroquery pyarrow pandas numpy astropy scipy
+      - run: python tools/priority.py
+      - name: commit
+        if: always()
+        run: |
+          git config user.name "wobble-sieve-bot"; git config user.email "actions@users.noreply.github.com"
+          git add data/priority results/priority.csv 2>/dev/null || true
+          git commit -m "priority look: $(date -u +%F' '%H:%M)" || exit 0
+          git pull --rebase -X ours origin main || true
+          git push origin HEAD:main
