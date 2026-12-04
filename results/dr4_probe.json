@@ -1,5 +1,5 @@
 {
- "utc": "2026-12-04 10:46:43",
+ "utc": "2026-12-04 20:51:27",
  "astroquery_version": "0.4.12",
  "valid_retrieval_types": [
   "EPOCH_PHOTOMETRY",
@@ -155,13 +155,13 @@
  "n_tables_total": 368,
  "tap_ok": {
   "gaiadr4.gaia_source": [
-   2206764027867431936,
-   2206764646342735360,
-   2206764715068082176
+   2206763817415230464,
+   2206763856068741248,
+   2206763886134707712
   ]
  },
  "tap_error": {
-  "gaiadr4.gaia_source_lite": "HTTPError('Error 400: \\nCannot parse query \\'SELECT TOP 3 source_id, ra, dec, parallax FROM gaiadr4.gaia_source_lite\\' for job \\'07852e72-efd0-11f1-8bc2-bc97e148b76b-O\\': 5 unresolved identifiers: gaia_source_lite [l.1 c.48 - l.1 c.72], source_id [l.1 c.14 - l.1 c.23], ra [l.1 c.25 - l.1 c.27], dec "
+  "gaiadr4.gaia_source_lite": "HTTPError('Error 400: \\nCannot parse query \\'SELECT TOP 3 source_id, ra, dec, parallax FROM gaiadr4.gaia_source_lite\\' for job \\'80ce42e9-f024-11f1-8bc2-bc97e148b76b-O\\': 5 unresolved identifiers: gaia_source_lite [l.1 c.48 - l.1 c.72], source_id [l.1 c.14 - l.1 c.23], ra [l.1 c.25 - l.1 c.27], dec "
  },
  "test_source_id": 458558784733311232,
  "datalink": {
