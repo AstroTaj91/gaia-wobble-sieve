@@ -132,18 +132,26 @@ if os.path.exists(q3):
         if f.endswith(".ids"): done |= set(int(x) for x in open(f"{ea_dir}/{f}").read().split())
     todo = [i for i in ids if i not in done]
     note("DR4 epoch astrometry: have", len(done), "to do", len(todo))
-    B = 100; t0 = time.time()
-    for k in range(0, len(todo), B):
-        if time.time() - t0 > 4 * 3600: break
+    B = 10; t0 = time.time(); fails = 0; nsaved = 0
+    k = 0
+    while k < len(todo):
+        if time.time() - t0 > 4 * 3600 or fails >= 8:
+            note("stopping: time cap or", fails, "failures in a row"); break
         chunk = todo[k:k + B]
         try:
             res = Gaia.load_data(ids=chunk, data_release=REL, retrieval_type="EPOCH_ASTROMETRY",
                                  format="votable", data_structure="DATAMODEL_GAIA")  # DR4: INDIVIDUAL retired
         except Exception as e:
-            note("DR4 not available yet or failed:", repr(e)[:300]); break
+            fails += 1
+            note("batch", k, "failed:", repr(e)[:120], "- waiting", 30 * fails, "s")
+            time.sleep(30 * fails)
+            if fails % 3 == 0 and B > 2:
+                B = max(2, B // 2); note("batch size now", B)
+            continue
+        fails = 0
         frames = []
         for key, val in res.items():
-            for v in val:
+            for v in (val if isinstance(val, list) else [val]):
                 t = v.to_table().to_pandas() if hasattr(v, "to_table") else v.to_pandas()
                 frames.append(t)
         if frames:
@@ -153,9 +161,12 @@ if os.path.exists(q3):
                     df[c] = df[c].apply(lambda x: np.asarray(x.data if hasattr(x, "data") else x).tolist() if hasattr(x, "__len__") and not isinstance(x, str) else x)
             name = f"{ea_dir}/batch_{int(time.time())}_{k}"
             df.to_parquet(name + ".parquet")
-            open(name + ".ids", "w").write("\n".join(str(i) for i in chunk))
-            note("saved", name, df.shape)
+            nsaved += len(chunk)
         else:
-            note("no data returned for batch", k); break
+            name = f"{ea_dir}/empty_{int(time.time())}_{k}"
+        open(name + ".ids", "w").write("\n".join(str(i) for i in chunk))
+        k += len(chunk)
+        time.sleep(2)
+    note("epoch astrometry saved for", nsaved, "of", len(todo), "requested this run")
 
 open("results/fetch_log.txt", "a").write(time.strftime("%Y-%m-%d %H:%M UTC ") + "\n".join(log) + "\n\n")
