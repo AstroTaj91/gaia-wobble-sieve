@@ -151,3 +151,66 @@ batch 80 failed: RemoteDisconnected('Remote end closed connection without respon
 stopping: time cap or 8 failures in a row
 epoch astrometry saved for 80 of 1706 requested this run
 
+2026-12-04 13:50 UTC DR4 epoch astrometry: have 674 to do 1706
+batch 0 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 0 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 60 s
+batch 10 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 10 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 60 s
+batch 20 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 20 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 60 s
+batch 20 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 90 s
+batch size now 5
+batch 25 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 25 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 60 s
+batch 25 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 90 s
+batch size now 2
+batch 27 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 29 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 29 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 60 s
+batch 31 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 31 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 60 s
+batch 33 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 33 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 60 s
+batch 39 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 39 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 60 s
+batch 41 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 41 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 60 s
+batch 41 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 90 s
+batch 43 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 43 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 60 s
+batch 43 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 90 s
+batch 43 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 120 s
+batch 43 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 150 s
+batch 43 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 180 s
+batch 45 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 45 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 60 s
+batch 45 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 90 s
+batch 45 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 120 s
+batch 45 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 150 s
+batch 45 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 180 s
+batch 45 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 210 s
+batch 47 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 47 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 60 s
+batch 47 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 90 s
+batch 51 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 51 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 60 s
+batch 51 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 90 s
+batch 51 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 120 s
+batch 51 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 150 s
+batch 53 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 55 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 55 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 60 s
+batch 57 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 57 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 60 s
+batch 59 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 61 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 61 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 60 s
+batch 61 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 90 s
+batch 61 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 120 s
+batch 61 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 150 s
+batch 61 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 180 s
+batch 61 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 210 s
+batch 61 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 240 s
+stopping: time cap or 8 failures in a row
+epoch astrometry saved for 61 of 1706 requested this run
+
