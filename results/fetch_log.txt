@@ -42,3 +42,13 @@ DR4 not available yet or failed: RemoteDisconnected('Remote end closed connectio
 2026-12-04 02:00 UTC DR4 epoch astrometry: have 0 to do 2380
 DR4 not available yet or failed: RemoteDisconnected('Remote end closed connection without response')
 
+2026-12-04 06:07 UTC DR4 epoch astrometry: have 0 to do 2380
+batch 10 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 290 failed: HTTPError("Error 500:\nCode: 500, msg: Unable to create connection to database\nSource: [ajp-nio-127.0.0.1-8009-exec-192 - waiting 30 s
+batch 360 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 420 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 460 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 30 s
+batch 460 failed: RemoteDisconnected('Remote end closed connection without response') - waiting 60 s
+stopping: time cap or 0 failures in a row
+epoch astrometry saved for 520 of 2380 requested this run
+
