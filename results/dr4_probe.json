@@ -1,5 +1,5 @@
 {
- "utc": "2026-12-04 07:14:17",
+ "utc": "2026-12-04 10:46:43",
  "astroquery_version": "0.4.12",
  "valid_retrieval_types": [
   "EPOCH_PHOTOMETRY",
@@ -155,18 +155,18 @@
  "n_tables_total": 368,
  "tap_ok": {
   "gaiadr4.gaia_source": [
-   2206763817415229824,
-   2206763856068737408,
-   2206763924788205952
+   2206764027867431936,
+   2206764646342735360,
+   2206764715068082176
   ]
  },
  "tap_error": {
-  "gaiadr4.gaia_source_lite": "HTTPError('Error 400: \\nCannot parse query \\'SELECT TOP 3 source_id, ra, dec, parallax FROM gaiadr4.gaia_source_lite\\' for job \\'59b3e53f-efb2-11f1-8bc2-bc97e148b76b-O\\': 5 unresolved identifiers: gaia_source_lite [l.1 c.48 - l.1 c.72], source_id [l.1 c.14 - l.1 c.23], ra [l.1 c.25 - l.1 c.27], dec "
+  "gaiadr4.gaia_source_lite": "HTTPError('Error 400: \\nCannot parse query \\'SELECT TOP 3 source_id, ra, dec, parallax FROM gaiadr4.gaia_source_lite\\' for job \\'07852e72-efd0-11f1-8bc2-bc97e148b76b-O\\': 5 unresolved identifiers: gaia_source_lite [l.1 c.48 - l.1 c.72], source_id [l.1 c.14 - l.1 c.23], ra [l.1 c.25 - l.1 c.27], dec "
  },
  "test_source_id": 458558784733311232,
  "datalink": {
   "INDIVIDUAL": "ERROR RemoteDisconnected('Remote end closed connection without response')",
-  "COMBINED": "ERROR HTTPError(\"Error 500:\\nInvalid Data Structure parameter: 'COMBINED', valid ones are: DATAMODEL_GAIA, DATAMODEL_STANDARD\\n\\nCannot process request: 'https://gea.esac.esa.int/data-server/data' (req: Reqid: anonymous-671f9f38-efb2-11f1-8c6c-3cfdfe8b0770, retrieval access: DIRECT, retrieval type: EPOCH_",
+  "COMBINED": "ERROR RemoteDisconnected('Remote end closed connection without response')",
   "RAW": "ERROR RemoteDisconnected('Remote end closed connection without response')"
  }
 }
