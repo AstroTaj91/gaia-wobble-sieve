@@ -28,6 +28,15 @@ Steps
 5. DR4 ids of the companions (probable_match = True only, else the same id), then DR4 nss_acceleration_astro,
    nss_two_body_orbit (explicit columns: SELECT * breaks astropy's VOTable reader on a char 50x field) and
    gaia_source rows for hosts and companions.
+Query form (run #1 and probe, 5 Dec): ESA's TAP aborts any job longer than about 60 s, and every
+multi-host positional self-join (fixed or per-row radius, sync or async) hit that limit (HTTP 408/500).
+So step 3 runs one small query per host: the host row by id, cross-joined with a cone of literal
+centre and radius around it (index-friendly), radius = min(3 * parallax, 600) arcsec.
+Host distance limit: only hosts with DR3 parallax >= 10 mas (within 100 pc) are searched. The angular
+acceleration a companion of mass M at projected separation s induces is about 39,478 M / (s^2 d) mas/yr^2
+(M in solar masses, s in au, d in pc). Beyond 100 pc a 2 M_sun companion stays under 0.005 mas/yr^2
+outside ~4 arcsec, the separation inside which DPAC's resolved-pair pipeline already works, so no
+detectable wide-companion pull is lost. Skipped hosts are counted (hosts_beyond_100pc).
 log.json is rewritten after every step (checkpoint) and always at the end; "complete" is true only if every
 step and every batch succeeded. data/pairs is emptied at the start so no earlier run's files survive.
 Limits: Gaia DR3 misses many pairs closer than 1 to 2 arcsec, so "no companion found" is not "no companion";
@@ -48,8 +57,10 @@ OUT = "data/pairs"
 CAND = "data/dr4_exoplanet_candidates.csv.gz"
 AU_LIMIT = 3000.0
 UNMEASURED_RADIUS_ARCSEC = 5.0
-BATCH_NEIGHBOURS = 250     # async jobs: ceil(9,581 / 250) = 39, under the archive's 50-job anonymous limit
 BATCH_HOSTS = 250
+PLX_MIN = 10.0             # mas; see "Host distance limit" in the docstring
+MAX_RADIUS_ARCSEC = 600.0
+WORKERS = int(os.environ.get("PAIRS_WORKERS", "1"))   # parallel cone queries (the workflow sets 4)
 
 DR3_COLS = ["source_id", "ra", "dec", "parallax", "parallax_error", "pmra", "pmra_error", "pmdec", "pmdec_error",
             "phot_g_mean_mag", "bp_rp", "ruwe", "radial_velocity", "radial_velocity_error"]
@@ -109,7 +120,25 @@ def neighbour_query(dr3_ids):
 
 def host_query(dr3_ids):
     idl = ",".join(str(int(i)) for i in dr3_ids)
-    return f"SELECT c.source_id, c.parallax FROM gaiadr3.gaia_source AS c WHERE c.source_id IN ({idl})"
+    cols = ", ".join(f"c.{c}" for c in DR3_COLS)
+    return f"SELECT {cols} FROM gaiadr3.gaia_source AS c WHERE c.source_id IN ({idl})"
+
+
+def cone_query(host):
+    """One host: its own row (by id) cross-joined with a literal cone around it. host has source_id, ra, dec,
+    parallax. Keeps neighbours with parallax > half the host's, plus NULL-parallax ones within 5 arcsec."""
+    sid, ra, dec, plx = int(host["source_id"]), float(host["ra"]), float(host["dec"]), float(host["parallax"])
+    r_deg = min(AU_LIMIT / 1000.0 * plx, MAX_RADIUS_ARCSEC) / 3600.0
+    ncols = ", ".join(f"n.{c} AS n_{c}" for c in DR3_COLS)
+    hcols = ", ".join(f"c.{c} AS h_{c}" for c in DR3_COLS)
+    pc = f"POINT('ICRS', {ra!r}, {dec!r})"
+    pn = "POINT('ICRS', n.ra, n.dec)"
+    return (f"SELECT {hcols}, {ncols}, DISTANCE({pc}, {pn}) * 3600 AS sep_arcsec "
+            f"FROM gaiadr3.gaia_source AS c, gaiadr3.gaia_source AS n "
+            f"WHERE c.source_id IN ({sid}) AND 1 = CONTAINS({pn}, CIRCLE('ICRS', {ra!r}, {dec!r}, {r_deg!r})) "
+            f"AND n.source_id <> {sid} "
+            f"AND (n.parallax > {0.5 * plx!r} OR (n.parallax IS NULL AND "
+            f"1 = CONTAINS({pn}, CIRCLE('ICRS', {ra!r}, {dec!r}, {UNMEASURED_RADIUS_ARCSEC / 3600.0!r}))))")
 
 
 def _true(s):
@@ -187,33 +216,56 @@ def _run(log):
             herr.append({"batch_start": k, "error": repr(e)[:300]})
     if herr:
         log["errors"]["host_check"] = herr
-        search = dr3                      # cannot tell; let the server-side cut decide
+        search = []                       # host positions unknown: nothing can be searched
+        log["neighbour_batch_errors"] = [{"hosts": len(dr3), "error": "not searched: host check failed"}]
+        log["hosts_searched"] = 0
+        _write_log(log)
+        return
     else:
         hp = pd.concat(parts, ignore_index=True) if parts else pd.DataFrame(columns=["source_id", "parallax"])
         hp.columns = [c.lower() for c in hp.columns]
         present = set(hp.source_id.astype("int64"))
-        okp = set(hp.loc[pd.to_numeric(hp.parallax, errors="coerce") > 0, "source_id"].astype("int64"))
+        hp["parallax"] = pd.to_numeric(hp.parallax, errors="coerce")
+        okp = set(hp.loc[hp.parallax > 0, "source_id"].astype("int64"))
         not_in = sorted(set(dr3) - present)
         no_plx = sorted(present - okp)
         pd.DataFrame({"dr3_source_id": not_in}).to_csv(f"{OUT}/hosts_not_in_dr3.csv", index=False)
         pd.DataFrame({"dr3_source_id": no_plx}).to_csv(f"{OUT}/hosts_no_dr3_parallax.csv", index=False)
         log["hosts_not_in_dr3"] = len(not_in)
         log["hosts_no_dr3_parallax"] = len(no_plx)
-        search = sorted(okp)
+        near = hp[(hp.parallax >= PLX_MIN)].drop_duplicates("source_id")
+        log["hosts_beyond_100pc"] = len(okp) - len(near)
+        search = near.to_dict("records")
     log["hosts_searched"] = len(search)
     _write_log(log)
 
-    # 3. neighbours in DR3 (positional self-join on the server, async, 250 hosts per job)
+    # 3. neighbours in DR3: one small cone query per host (see "Query form" in the docstring)
     parts, errs = [], []
-    for k in range(0, len(search), BATCH_NEIGHBOURS):
-        try:
-            parts.append(tap(neighbour_query(search[k:k + BATCH_NEIGHBOURS]), use_async=True))
-        except Exception as e:  # keep going; report every failed batch
-            errs.append({"batch_start": k, "n_hosts": len(search[k:k + BATCH_NEIGHBOURS]), "error": repr(e)[:300]})
-        time.sleep(2)
-        if k % (BATCH_NEIGHBOURS * 8) == 0:
-            log["neighbour_batches_done"] = k // BATCH_NEIGHBOURS + 1
-            _write_log(log)
+
+    def one(h):
+        return tap(cone_query(h))
+
+    if WORKERS > 1:
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(WORKERS) as ex:
+            futs = [(h, ex.submit(one, h)) for h in search]
+            for i, (h, f) in enumerate(futs):
+                try:
+                    parts.append(f.result())
+                except Exception as e:
+                    errs.append({"host": int(h["source_id"]), "error": repr(e)[:200]})
+                if i % 500 == 0:
+                    log["hosts_done"] = i + 1
+                    _write_log(log)
+    else:
+        for i, h in enumerate(search):
+            try:
+                parts.append(one(h))
+            except Exception as e:  # keep going; report every failed host
+                errs.append({"host": int(h["source_id"]), "error": repr(e)[:200]})
+            if i % 500 == 0:
+                log["hosts_done"] = i + 1
+                _write_log(log)
     log["neighbour_batch_errors"] = errs
     nb = pd.concat(parts, ignore_index=True) if parts else pd.DataFrame()
     nb.columns = [c.lower() for c in nb.columns]

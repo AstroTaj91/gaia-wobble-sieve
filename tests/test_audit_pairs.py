@@ -80,6 +80,10 @@ def adql_sqlite(rows):
 
     con.create_function("POINT", 2, point)
     con.create_function("CIRCLE", 3, circle)
+    # ADQL also allows a leading coordinate-system argument, POINT('ICRS', ra, dec) and
+    # CIRCLE('ICRS', ra, dec, r) (added by the fixer, 5 Dec: the harness lacked these standard forms)
+    con.create_function("POINT", 3, lambda s, a, b: point(a, b))
+    con.create_function("CIRCLE", 4, lambda s, a, b, r: circle(a, b, r))
     con.create_function("CONTAINS", 2, contains)
     con.create_function("DISTANCE", 2, distance)
     return con
