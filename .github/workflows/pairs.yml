@@ -10,8 +10,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install --upgrade pyvo astroquery pyarrow pandas numpy astropy scipy pytest
-      - run: python -m pytest -q tests/test_dr4_pairs.py
+      - run: pip install --upgrade pyvo astroquery pyarrow pandas numpy astropy scipy pytest pyyaml
+      - run: python -m pytest -q tests/test_dr4_pairs.py tests/test_audit_pairs.py
       - run: python tools/dr4_pairs.py
       - uses: actions/upload-artifact@v4
         if: always()
@@ -22,4 +22,11 @@ jobs:
           git config user.name "wobble-sieve-bot"; git config user.email "actions@users.noreply.github.com"
           git add data/pairs 2>/dev/null || true
           git commit -m "dr4 pairs: $(date -u +%F' '%H:%M)" || exit 0
-          for i in 1 2 3; do git pull --rebase -X ours origin main && git push origin HEAD:main && break; sleep 5; done
+          # during a rebase "theirs" is this run's commit, so this run's files win any conflict
+          ok=0
+          for i in 1 2 3; do
+            if git pull --rebase -X theirs origin main && git push origin HEAD:main; then ok=1; break; fi
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          [ "$ok" = 1 ] || { echo "push failed three times"; exit 1; }
