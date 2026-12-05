@@ -107,6 +107,7 @@ out["dpac_A"] = {"solution_type": d.solution_type, "significance": float(d.signi
 
 # ---- joint two-body fit with emcee (jerk model = like DPAC's JerkColour; accel model as a check) ----
 import emcee
+np.random.seed(2051)  # emcee draws from numpy's global generator; fixed so re-runs match the published numbers
 
 
 def run_mcmc(model):
