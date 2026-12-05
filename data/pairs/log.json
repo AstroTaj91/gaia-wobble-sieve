@@ -1,0 +1,214 @@
+{
+ "utc_start": "2026-12-05 07:08",
+ "complete": false,
+ "errors": {},
+ "candidates": 9595,
+ "unique_hosts": 9581,
+ "hosts_mapped_neighbourhood": 8929,
+ "hosts_same_id_fallback": 652,
+ "hosts_with_only_non_matching_rows": 642,
+ "utc_last_write": "2026-12-05 07:53:50",
+ "hosts_not_in_dr3": 14,
+ "hosts_no_dr3_parallax": 1,
+ "hosts_searched": 9566,
+ "neighbour_batches_done": 33,
+ "neighbour_batch_errors": [
+  {
+   "batch_start": 0,
+   "n_hosts": 250,
+   "error": "HTTPError('Error 500:\\n')"
+  },
+  {
+   "batch_start": 250,
+   "n_hosts": 250,
+   "error": "HTTPError('Error 500:\\n')"
+  },
+  {
+   "batch_start": 500,
+   "n_hosts": 250,
+   "error": "HTTPError('Error 500:\\n')"
+  },
+  {
+   "batch_start": 750,
+   "n_hosts": 250,
+   "error": "HTTPError('Error 500:\\n')"
+  },
+  {
+   "batch_start": 1000,
+   "n_hosts": 250,
+   "error": "HTTPError('Error 500:\\n')"
+  },
+  {
+   "batch_start": 1250,
+   "n_hosts": 250,
+   "error": "HTTPError('Error 500:\\n')"
+  },
+  {
+   "batch_start": 1500,
+   "n_hosts": 250,
+   "error": "HTTPError('Error 500:\\n')"
+  },
+  {
+   "batch_start": 1750,
+   "n_hosts": 250,
+   "error": "HTTPError('Error 500:\\n')"
+  },
+  {
+   "batch_start": 2000,
+   "n_hosts": 250,
+   "error": "HTTPError('Error 500:\\n')"
+  },
+  {
+   "batch_start": 2250,
+   "n_hosts": 250,
+   "error": "HTTPError('Error 500:\\n')"
+  },
+  {
+   "batch_start": 2500,
+   "n_hosts": 250,
+   "error": "HTTPError('Error 500:\\n')"
+  },
+  {
+   "batch_start": 2750,
+   "n_hosts": 250,
+   "error": "HTTPError('Error 500:\\n')"
+  },
+  {
+   "batch_start": 3000,
+   "n_hosts": 250,
+   "error": "HTTPError('Error 500:\\n')"
+  },
+  {
+   "batch_start": 3250,
+   "n_hosts": 250,
+   "error": "HTTPError('Error 500:\\n')"
+  },
+  {
+   "batch_start": 3500,
+   "n_hosts": 250,
+   "error": "HTTPError('Error 500:\\n')"
+  },
+  {
+   "batch_start": 3750,
+   "n_hosts": 250,
+   "error": "HTTPError('Error 500:\\n')"
+  },
+  {
+   "batch_start": 4000,
+   "n_hosts": 250,
+   "error": "HTTPError('Error 500:\\n')"
+  },
+  {
+   "batch_start": 4250,
+   "n_hosts": 250,
+   "error": "HTTPError('Error 500:\\n')"
+  },
+  {
+   "batch_start": 4500,
+   "n_hosts": 250,
+   "error": "HTTPError('Error 500:\\n')"
+  },
+  {
+   "batch_start": 4750,
+   "n_hosts": 250,
+   "error": "HTTPError('Error 500:\\n')"
+  },
+  {
+   "batch_start": 5000,
+   "n_hosts": 250,
+   "error": "HTTPError('Error 500:\\n')"
+  },
+  {
+   "batch_start": 5250,
+   "n_hosts": 250,
+   "error": "HTTPError('Error 500:\\n')"
+  },
+  {
+   "batch_start": 5500,
+   "n_hosts": 250,
+   "error": "HTTPError('Error 500:\\n')"
+  },
+  {
+   "batch_start": 5750,
+   "n_hosts": 250,
+   "error": "HTTPError('Error 500:\\n')"
+  },
+  {
+   "batch_start": 6000,
+   "n_hosts": 250,
+   "error": "HTTPError('Error 500:\\n')"
+  },
+  {
+   "batch_start": 6250,
+   "n_hosts": 250,
+   "error": "HTTPError('Error 500:\\n')"
+  },
+  {
+   "batch_start": 6500,
+   "n_hosts": 250,
+   "error": "HTTPError('Error 500:\\n')"
+  },
+  {
+   "batch_start": 6750,
+   "n_hosts": 250,
+   "error": "HTTPError('Error 500:\\n')"
+  },
+  {
+   "batch_start": 7000,
+   "n_hosts": 250,
+   "error": "HTTPError('Error 500:\\n')"
+  },
+  {
+   "batch_start": 7250,
+   "n_hosts": 250,
+   "error": "HTTPError('Error 500:\\n')"
+  },
+  {
+   "batch_start": 7500,
+   "n_hosts": 250,
+   "error": "HTTPError('Error 500:\\n')"
+  },
+  {
+   "batch_start": 7750,
+   "n_hosts": 250,
+   "error": "HTTPError('Error 500:\\n')"
+  },
+  {
+   "batch_start": 8000,
+   "n_hosts": 250,
+   "error": "HTTPError('Error 500:\\n')"
+  },
+  {
+   "batch_start": 8250,
+   "n_hosts": 250,
+   "error": "HTTPError('Error 500:\\n')"
+  },
+  {
+   "batch_start": 8500,
+   "n_hosts": 250,
+   "error": "HTTPError('Error 500:\\n')"
+  },
+  {
+   "batch_start": 8750,
+   "n_hosts": 250,
+   "error": "HTTPError('Error 500:\\n')"
+  },
+  {
+   "batch_start": 9000,
+   "n_hosts": 250,
+   "error": "HTTPError('Error 500:\\n')"
+  },
+  {
+   "batch_start": 9250,
+   "n_hosts": 250,
+   "error": "HTTPError('Error 500:\\n')"
+  },
+  {
+   "batch_start": 9500,
+   "n_hosts": 66,
+   "error": "HTTPError('Error 500:\\n')"
+  }
+ ],
+ "neighbour_rows": 0,
+ "utc_end": "2026-12-05 07:53"
+}
