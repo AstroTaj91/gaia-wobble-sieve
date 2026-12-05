@@ -1,0 +1,27 @@
+name: dr4-pairs-probe
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
+concurrency: { group: pairs, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install --upgrade astroquery pyarrow pandas numpy astropy
+      - run: python tools/probe_pairs_query.py
+      - name: commit
+        if: always()
+        run: |
+          git config user.name "wobble-sieve-bot"; git config user.email "actions@users.noreply.github.com"
+          git add data/pairs_probe 2>/dev/null || true
+          git commit -m "pairs probe: $(date -u +%F' '%H:%M)" || exit 0
+          ok=0
+          for i in 1 2 3; do
+            if git pull --rebase -X theirs origin main && git push origin HEAD:main; then ok=1; break; fi
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          [ "$ok" = 1 ] || exit 1
