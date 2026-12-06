@@ -1,5 +1,5 @@
 {
- "utc": "2026-12-05 21:54:56",
+ "utc": "2026-12-06 03:57:56",
  "astroquery_version": "0.4.12",
  "valid_retrieval_types": [
   "EPOCH_PHOTOMETRY",
@@ -153,9 +153,15 @@
   "gaiadr4.xp_summary"
  ],
  "n_tables_total": 368,
+ "tap_ok": {
+  "gaiadr4.gaia_source": [
+   2206763821712266112,
+   2206763959150247808,
+   2206763993505466496
+  ]
+ },
  "tap_error": {
-  "gaiadr4.gaia_source": "HTTPError('Error 503:\\nServer overloaded: synchronous job rejected due to maximum number of synchronous queued jobs (150) reached. Please, try again later.')",
-  "gaiadr4.gaia_source_lite": "HTTPError('Error 503:\\nServer overloaded: synchronous job rejected due to maximum number of synchronous queued jobs (150) reached. Please, try again later.')"
+  "gaiadr4.gaia_source_lite": "HTTPError('Error 400: \\nCannot parse query \\'SELECT TOP 3 source_id, ra, dec, parallax FROM gaiadr4.gaia_source_lite\\' for job \\'475d7769-f129-11f1-8bc2-bc97e148b76b-O\\': 5 unresolved identifiers: gaia_source_lite [l.1 c.48 - l.1 c.72], source_id [l.1 c.14 - l.1 c.23], ra [l.1 c.25 - l.1 c.27], dec "
  },
  "test_source_id": 458558784733311232,
  "datalink": {
