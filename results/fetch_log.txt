@@ -328,3 +328,17 @@ batch 238 failed: HTTPError("Error 500:\nCode: -1, msg: Could not retrieve data 
 stopping: time cap or 0 failures in a row
 epoch astrometry saved for 244 of 1618 requested this run
 
+2026-12-06 22:12 UTC DR4 epoch astrometry: have 1006 to do 1374
+batch 0 failed: HTTPError('Error 503:\n<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">\n<html><head>\n<title>503 Service Unavailable< - waiting 30 s
+batch 0 failed: HTTPError('Error 503:\n<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">\n<html><head>\n<title>503 Service Unavailable< - waiting 60 s
+batch 0 failed: HTTPError('Error 503:\n<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">\n<html><head>\n<title>503 Service Unavailable< - waiting 90 s
+batch size now 5
+batch 0 failed: HTTPError('Error 503:\n<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">\n<html><head>\n<title>503 Service Unavailable< - waiting 120 s
+batch 0 failed: HTTPError('Error 503:\n<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">\n<html><head>\n<title>503 Service Unavailable< - waiting 150 s
+batch 0 failed: HTTPError('Error 503:\n<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">\n<html><head>\n<title>503 Service Unavailable< - waiting 180 s
+batch size now 2
+batch 0 failed: HTTPError('Error 503:\n<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">\n<html><head>\n<title>503 Service Unavailable< - waiting 210 s
+batch 0 failed: HTTPError('Error 503:\n<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">\n<html><head>\n<title>503 Service Unavailable< - waiting 240 s
+stopping: time cap or 8 failures in a row
+epoch astrometry saved for 0 of 1374 requested this run
+
